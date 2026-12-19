@@ -1,0 +1,703 @@
+{
+  "qq_checks": [
+    {
+      "n": 3,
+      "D": [],
+      "num_bases": 68,
+      "exact_match": true
+    },
+    {
+      "n": 3,
+      "D": [
+        2
+      ],
+      "num_bases": 84,
+      "exact_match": true
+    },
+    {
+      "n": 3,
+      "D": [
+        3
+      ],
+      "num_bases": 89,
+      "exact_match": true
+    },
+    {
+      "n": 4,
+      "D": [],
+      "num_bases": 188,
+      "exact_match": true
+    },
+    {
+      "n": 4,
+      "D": [
+        3
+      ],
+      "num_bases": 272,
+      "exact_match": true
+    }
+  ],
+  "dall_results": [
+    {
+      "n": 3,
+      "D": [],
+      "num_bases": 68,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9
+      ],
+      "h_vector": [
+        1,
+        3,
+        6,
+        10,
+        13,
+        15,
+        14,
+        6
+      ],
+      "h_top": 6,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 6
+    },
+    {
+      "n": 4,
+      "D": [],
+      "num_bases": 188,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "h_vector": [
+        1,
+        4,
+        10,
+        20,
+        31,
+        40,
+        43,
+        30,
+        9
+      ],
+      "h_top": 9,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 9
+    },
+    {
+      "n": 4,
+      "D": [
+        3
+      ],
+      "num_bases": 272,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "h_vector": [
+        1,
+        4,
+        10,
+        20,
+        33,
+        46,
+        55,
+        54,
+        37,
+        12
+      ],
+      "h_top": 12,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 12
+    },
+    {
+      "n": 5,
+      "D": [],
+      "num_bases": 480,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13
+      ],
+      "h_vector": [
+        1,
+        5,
+        15,
+        35,
+        63,
+        91,
+        109,
+        97,
+        52,
+        12
+      ],
+      "h_top": 12,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 12
+    },
+    {
+      "n": 5,
+      "D": [
+        3
+      ],
+      "num_bases": 732,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14
+      ],
+      "h_vector": [
+        1,
+        5,
+        15,
+        35,
+        66,
+        103,
+        136,
+        151,
+        130,
+        72,
+        18
+      ],
+      "h_top": 18,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 18
+    },
+    {
+      "n": 5,
+      "D": [
+        4
+      ],
+      "num_bases": 752,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14
+      ],
+      "h_vector": [
+        1,
+        5,
+        15,
+        35,
+        67,
+        107,
+        143,
+        157,
+        132,
+        72,
+        18
+      ],
+      "h_top": 18,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 18
+    },
+    {
+      "n": 5,
+      "D": [
+        3,
+        4
+      ],
+      "num_bases": 1088,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15
+      ],
+      "h_vector": [
+        1,
+        5,
+        15,
+        35,
+        68,
+        113,
+        162,
+        199,
+        206,
+        168,
+        92,
+        24
+      ],
+      "h_top": 24,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 24
+    },
+    {
+      "n": 6,
+      "D": [],
+      "num_bases": 1168,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "h_vector": [
+        1,
+        6,
+        21,
+        56,
+        115,
+        186,
+        246,
+        256,
+        186,
+        80,
+        15
+      ],
+      "h_top": 15,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 15
+    },
+    {
+      "n": 6,
+      "D": [
+        3
+      ],
+      "num_bases": 1840,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "h_vector": [
+        1,
+        6,
+        21,
+        56,
+        119,
+        206,
+        298,
+        364,
+        362,
+        264,
+        119,
+        24
+      ],
+      "h_top": 24,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 24
+    },
+    {
+      "n": 6,
+      "D": [
+        4
+      ],
+      "num_bases": 1984,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "h_vector": [
+        1,
+        6,
+        21,
+        56,
+        121,
+        216,
+        321,
+        397,
+        396,
+        290,
+        132,
+        27
+      ],
+      "h_top": 27,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 27
+    },
+    {
+      "n": 6,
+      "D": [
+        5
+      ],
+      "num_bases": 1920,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "h_vector": [
+        1,
+        6,
+        21,
+        56,
+        121,
+        216,
+        320,
+        390,
+        378,
+        268,
+        119,
+        24
+      ],
+      "h_top": 24,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 24
+    },
+    {
+      "n": 6,
+      "D": [
+        3,
+        4,
+        5
+      ],
+      "num_bases": 4352,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "h_vector": [
+        1,
+        6,
+        21,
+        56,
+        124,
+        236,
+        392,
+        569,
+        718,
+        778,
+        700,
+        483,
+        220,
+        48
+      ],
+      "h_top": 48,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true,
+      "expected_h_top": 48
+    },
+    {
+      "n": 3,
+      "D": [
+        2,
+        3
+      ],
+      "num_bases": 109,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "h_vector": [
+        1,
+        3,
+        6,
+        10,
+        14,
+        17,
+        19,
+        19,
+        14,
+        6
+      ],
+      "h_top": 6,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true
+    },
+    {
+      "n": 4,
+      "D": [
+        2,
+        4
+      ],
+      "num_bases": 320,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13
+      ],
+      "h_vector": [
+        1,
+        4,
+        10,
+        20,
+        33,
+        46,
+        56,
+        60,
+        51,
+        30,
+        9
+      ],
+      "h_top": 9,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true
+    },
+    {
+      "n": 4,
+      "D": [
+        2,
+        3,
+        4
+      ],
+      "num_bases": 445,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14
+      ],
+      "h_vector": [
+        1,
+        4,
+        10,
+        20,
+        34,
+        50,
+        65,
+        75,
+        75,
+        62,
+        37,
+        12
+      ],
+      "h_top": 12,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true
+    },
+    {
+      "n": 5,
+      "D": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "num_bases": 1789,
+      "b0": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        17
+      ],
+      "h_vector": [
+        1,
+        5,
+        15,
+        35,
+        69,
+        118,
+        178,
+        238,
+        281,
+        291,
+        258,
+        184,
+        92,
+        24
+      ],
+      "h_top": 24,
+      "bad_abundant": 0,
+      "bad_deficient": 0,
+      "is_perfect": true
+    }
+  ],
+  "formula_cases": 17,
+  "formula_mismatches": 0,
+  "pattern_checks_p1_to_p5": 75,
+  "chord_checks": [
+    {
+      "n": 4,
+      "u": 2,
+      "v": 4,
+      "bad_abundant": 4
+    },
+    {
+      "n": 5,
+      "u": 2,
+      "v": 4,
+      "bad_abundant": 8
+    },
+    {
+      "n": 5,
+      "u": 2,
+      "v": 5,
+      "bad_abundant": 16
+    },
+    {
+      "n": 5,
+      "u": 3,
+      "v": 5,
+      "bad_abundant": 8
+    },
+    {
+      "n": 6,
+      "u": 2,
+      "v": 4,
+      "bad_abundant": 16
+    },
+    {
+      "n": 6,
+      "u": 2,
+      "v": 5,
+      "bad_abundant": 32
+    },
+    {
+      "n": 6,
+      "u": 2,
+      "v": 6,
+      "bad_abundant": 48
+    },
+    {
+      "n": 6,
+      "u": 3,
+      "v": 5,
+      "bad_abundant": 16
+    },
+    {
+      "n": 6,
+      "u": 3,
+      "v": 6,
+      "bad_abundant": 32
+    },
+    {
+      "n": 6,
+      "u": 4,
+      "v": 6,
+      "bad_abundant": 16
+    }
+  ]
+}

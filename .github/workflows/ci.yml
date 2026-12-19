@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip pytest mpmath
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.36.0 and run AuditAxioms + leanchecker
+        run: |
+          cd lean
+          lake build DallInternallyPerfect
+          lake build AuditAxioms > ../results/audit_axioms.txt 2>&1
+          lake env leanchecker --fresh DallInternallyPerfect
+          python3 - << 'PY'
+          import re
+          txt = open("../results/audit_axioms.txt").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", txt)
+          zero = re.findall(r"'([^']+)' does not depend on any axioms", txt)
+          assert len(lines) + len(zero) == 55, (len(lines), len(zero))
+          for name, axs in lines:
+              s = {x.strip() for x in axs.split(",")}
+              assert s <= allowed, (name, s)
+          PY
+
+      - name: AST zero-float check
+        run: python3 scripts/check_ast.py
+
+      - name: Exact zero-float verification
+        run: python3 scripts/verify_zero_float.py
+
+      - name: 50-digit mpmath check
+        run: python3 scripts/hp_check.py
+
+      - name: Pytest suite (-W error)
+        run: pytest -W error tests/test_matroids.py
+
+      - name: LaTeX table and Lean parity check
+        run: python3 scripts/check_tex_parity.py
+
+      - name: Verify SHA256SUMS manifest
+        run: sha256sum -c SHA256SUMS

@@ -1,0 +1,58 @@
+Running as unit: ovhjob-lean-133426-2283469.scope; invocation ID: aae7e99ce6f641099ac419f5872c54a5
+ℹ [4/6] Built AuditAxioms (172ms)
+info: AuditAxioms.lean:3:0: 'DallInternallyPerfect.sumOver_avoiding_12' depends on axioms: [propext]
+info: AuditAxioms.lean:4:0: 'DallInternallyPerfect.det2_same_component' depends on axioms: [propext]
+info: AuditAxioms.lean:5:0: 'DallInternallyPerfect.det2_sep_component' does not depend on any axioms
+info: AuditAxioms.lean:6:0: 'DallInternallyPerfect.dall_Nprime_sums_nonzero' does not depend on any axioms
+info: AuditAxioms.lean:7:0: 'DallInternallyPerfect.dall_Nprime_det_iff' does not depend on any axioms
+info: AuditAxioms.lean:8:0: 'DallInternallyPerfect.dall_pattern_valid' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:9:0: 'DallInternallyPerfect.between_a2_and_last_in_TA' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:10:0: 'DallInternallyPerfect.a1_in_UA' does not depend on any axioms
+info: AuditAxioms.lean:11:0: 'DallInternallyPerfect.a2_in_UA' does not depend on any axioms
+info: AuditAxioms.lean:12:0: 'DallInternallyPerfect.validA_implies_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:13:0: 'DallInternallyPerfect.maxNonLastBelow_none_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:14:0: 'DallInternallyPerfect.maxNonLastBelow_some_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:15:0: 'DallInternallyPerfect.partition_implies_validA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:16:0: 'DallInternallyPerfect.validA_iff_all_type2_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:17:0: 'DallInternallyPerfect.elem_lt_irrefl' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:18:0: 'DallInternallyPerfect.elem_lt_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:19:0: 'DallInternallyPerfect.elem_lt_total' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:20:0: 'DallInternallyPerfect.firstGapAux_spec' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:21:0: 'DallInternallyPerfect.firstGapAux_false' depends on axioms: [propext]
+info: AuditAxioms.lean:22:0: 'DallInternallyPerfect.intervalEnd_all_false' depends on axioms: [propext]
+info: AuditAxioms.lean:23:0: 'DallInternallyPerfect.firstGap_type2_spec' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:24:0: 'DallInternallyPerfect.intervalEnd_spec' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:25:0: 'DallInternallyPerfect.intervalEnd_n' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:26:0: 'DallInternallyPerfect.gap_gt_has_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:27:0: 'DallInternallyPerfect.apexJ_gt_prev_gap' does not depend on any axioms
+info: AuditAxioms.lean:28:0: 'DallInternallyPerfect.inBasis_q_eq' depends on axioms: [propext]
+info: AuditAxioms.lean:29:0: 'DallInternallyPerfect.inEP_q_eq' depends on axioms: [propext]
+info: AuditAxioms.lean:30:0: 'DallInternallyPerfect.inT_A_iff_isTA' depends on axioms: [propext]
+info: AuditAxioms.lean:31:0: 'DallInternallyPerfect.inT_A_type1_iff' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:32:0: 'DallInternallyPerfect.aStar_inS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:33:0: 'DallInternallyPerfect.pStar_inS_iff' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:34:0: 'DallInternallyPerfect.rNStar_inS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:35:0: 'DallInternallyPerfect.type2_exists_nonlast_in_UA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:36:0: 'DallInternallyPerfect.intervalEnd_single_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:37:0: 'DallInternallyPerfect.intervalEnd_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:38:0: 'DallInternallyPerfect.firstGap_case4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:39:0: 'DallInternallyPerfect.Kf_case1_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:40:0: 'DallInternallyPerfect.Kf_case2a_avoids' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:41:0: 'DallInternallyPerfect.Kf_case2b_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:42:0: 'DallInternallyPerfect.Kf_case3_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:43:0: 'DallInternallyPerfect.Kf_case4_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:44:0: 'DallInternallyPerfect.Kf_case1_EP_eq' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:45:0: 'DallInternallyPerfect.Kf_case2a_EP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:46:0: 'DallInternallyPerfect.Kf_case2b_EP_eq' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:47:0: 'DallInternallyPerfect.Kf_case3_EP_eq_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:48:0: 'DallInternallyPerfect.Kf_case3_EP_eq_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:49:0: 'DallInternallyPerfect.Tf4_pairwise_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:50:0: 'DallInternallyPerfect.Tf4_covers_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:51:0: 'DallInternallyPerfect.main_theorem_internally_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:52:0: 'DallInternallyPerfect.dall_conjecture_6_2_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:53:0: 'DallInternallyPerfect.chord_obstruction_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:54:0: 'DallInternallyPerfect.dall_empty_D_top_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:55:0: 'DallInternallyPerfect.gapProd_ge_span' depends on axioms: [propext]
+info: AuditAxioms.lean:56:0: 'DallInternallyPerfect.gapProd_step_ge_two' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:57:0: 'DallInternallyPerfect.dall_top_h_examples' does not depend on any axioms
+Build completed successfully (6 jobs).
