@@ -1,5 +1,4 @@
-Running as unit: ovhjob-lean-133426-2283469.scope; invocation ID: aae7e99ce6f641099ac419f5872c54a5
-ℹ [4/6] Built AuditAxioms (172ms)
+ℹ [4/6] Built AuditAxioms (362ms)
 info: AuditAxioms.lean:3:0: 'DallInternallyPerfect.sumOver_avoiding_12' depends on axioms: [propext]
 info: AuditAxioms.lean:4:0: 'DallInternallyPerfect.det2_same_component' depends on axioms: [propext]
 info: AuditAxioms.lean:5:0: 'DallInternallyPerfect.det2_sep_component' does not depend on any axioms

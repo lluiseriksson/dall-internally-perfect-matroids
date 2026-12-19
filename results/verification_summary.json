@@ -643,61 +643,61 @@
       "n": 4,
       "u": 2,
       "v": 4,
+      "bad_abundant": 2
+    },
+    {
+      "n": 5,
+      "u": 2,
+      "v": 4,
       "bad_abundant": 4
     },
     {
       "n": 5,
       "u": 2,
-      "v": 4,
-      "bad_abundant": 8
-    },
-    {
-      "n": 5,
-      "u": 2,
       "v": 5,
-      "bad_abundant": 16
+      "bad_abundant": 8
     },
     {
       "n": 5,
       "u": 3,
       "v": 5,
-      "bad_abundant": 8
+      "bad_abundant": 4
     },
     {
       "n": 6,
       "u": 2,
       "v": 4,
-      "bad_abundant": 16
+      "bad_abundant": 8
     },
     {
       "n": 6,
       "u": 2,
       "v": 5,
-      "bad_abundant": 32
+      "bad_abundant": 16
     },
     {
       "n": 6,
       "u": 2,
       "v": 6,
-      "bad_abundant": 48
+      "bad_abundant": 24
     },
     {
       "n": 6,
       "u": 3,
       "v": 5,
-      "bad_abundant": 16
+      "bad_abundant": 8
     },
     {
       "n": 6,
       "u": 3,
       "v": 6,
-      "bad_abundant": 32
+      "bad_abundant": 16
     },
     {
       "n": 6,
       "u": 4,
       "v": 6,
-      "bad_abundant": 16
+      "bad_abundant": 8
     }
   ]
 }

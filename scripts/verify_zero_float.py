@@ -165,10 +165,10 @@ def analyze_internal_perfection(total: int, bases_m: list[int]) -> dict:
                 if union_t & tf:
                     overlap = True
                 union_t |= tf
-        if overlap:
-            bad_abundant += 1
-        elif union_t != t_mask:
+        if union_t != t_mask:
             bad_deficient += 1
+        elif overlap:
+            bad_abundant += 1
     return {
         "num_bases": len(bases_m),
         "b0": [i + 1 for i in range(total) if (b0 >> i) & 1],
@@ -377,7 +377,7 @@ def main() -> int:
     assert formula_mismatches == 0
     print(f"[3] Exact 4-case T(B; f) check passed: {formula_cases} families, 0 mismatches")
 
-    # 4. Complete parallel-class pattern IFF check on C_4^2 for p=1..5 (all 79 set partitions!)
+    # 4. Complete parallel-class pattern IFF check on C_4^2 for p=1..5 (all 75 set partitions!)
     pattern_checks = 0
     for p in range(1, 6):
         for pat in rg_strings(p):

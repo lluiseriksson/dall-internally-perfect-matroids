@@ -1818,7 +1818,8 @@ def lexLt3 (x y : Nat × Nat × Nat) : Prop :=
     Therefore:
       (1) c^* ∈ S(B) and p_{u+1}^* ∈ S(B) are distinct;
       (2) p_u^* ∈ T(B);
-      (3) p_u^* ∈ T(B; c^*) ∩ T(B; p_{u+1}^*), so B is ABUNDANT (not internally perfect)! -/
+      (3) p_u^* ∈ T(B; c^*) ∩ T(B; p_{u+1}^*), so B is NOT internally perfect
+          (abundant when X = ⋃_{j=3}^{u+1} Q_j = ∅, deficient when X ≠ ∅)! -/
 theorem chord_obstruction_ordering (u mu q2 qn : Nat)
     (_hu : 2 ≤ u) (hmu : 2 ≤ mu) (_hq2 : 1 ≤ q2) (_hqn : 1 ≤ qn) :
     let q2s   := ChordElem.q 2 (q2 - 1)
@@ -1826,7 +1827,7 @@ theorem chord_obstruction_ordering (u mu q2 qn : Nat)
     let pus   := ChordElem.p u (mu - 1)
     let cs    := ChordElem.chord 0
     let pu1s  := ChordElem.p (u + 1) 1
-    -- Key order relations driving the universal abundant witness:
+    -- Key order relations driving the universal non-perfect chord witness:
     lexLt3 (pu1.key u) (pus.key u) ∧
     lexLt3 (q2s.key u) (cs.key u) ∧
     lexLt3 (q2s.key u) (pu1s.key u) ∧

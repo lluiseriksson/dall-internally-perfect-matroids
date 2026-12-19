@@ -27,19 +27,21 @@
 \newcommand{\cB}{\mathcal{B}}
 \newcommand{\cF}{\mathcal{F}}
 \newcommand{\cO}{\mathcal{O}}
+\newcommand{\cL}{\mathcal{L}}
 \newcommand{\K}{\mathbb{K}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\IP}{\operatorname{IP}}
+\newcommand{\IA}{\operatorname{IA}}
 \newcommand{\EP}{\operatorname{EP}}
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\minB}{\operatorname{minB}}
 \newcommand{\maxB}{\operatorname{maxB}}
 \newcommand{\spanv}{\operatorname{span}}
 
-\title[Resolution of Dall's Conjecture on Internally Perfect Matroids]{Resolution of Dall's Conjecture on Internally Perfect Matroids:\\Exact Classification and Sharpness for Apex-Over-Path Extensions}
+\title[Resolution of Dall's Conjecture on Internally Perfect Matroids]{Resolution of Dall's Conjecture on Internally Perfect Matroids:\\Exact Block Classification and Sharpness for Apex-Over-Path Extensions}
 
 \author{Lluis Eriksson}
 \date{December 19, 2026}
@@ -47,46 +49,55 @@
 \begin{document}
 
 \begin{abstract}
-In 2017, Aaron Dall introduced internally perfect matroids via Las Vergnas' internal order, proved that every internally perfect matroid satisfies Stanley's pure $\cO$-sequence conjecture, and formulated Conjecture~6.2 (\emph{Electron.\ J.\ Combin.}\ \textbf{24}(2), \#P2.35, \texttt{arXiv:1510.04532v2}), asserting that for every $n \ge 3$ and every subset $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$, the dual $M = (\cN_{n,D})^*$ of the ordered vector matroid $\cN_{n,D} = [N' \mid N(n,D)]$ built from the double cycle $C_n^2$, the chords $D$, and a fixed rank-$2$ four-column block $N'$ supported on $\{1,2\}$ is internally perfect.
+In 2017, Aaron Dall introduced internally perfect matroids via Las Vergnas' internal order, proved that every internally perfect matroid satisfies Stanley's pure $\cO$-sequence conjecture, and posed Conjecture~6.2 (\emph{Electron.\ J.\ Combin.}\ \textbf{24}(2), \#P2.35, \texttt{arXiv:1510.04532v2}): for every $n \ge 3$ and every subset $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$, the dual $M = (\cN_{n,D})^*$ of the ordered vector matroid $\cN_{n,D} = [N' \mid N(n,D)]$ built from the double cycle $C_n^2$, the chords $D$, and a rank-$2$ four-column block $N'$ supported on $\{1,2\}$ is internally perfect.
 
-We resolve Dall's conjecture affirmatively in full generality, and characterize the exact boundaries of both structural hypotheses. Fix any field $\K$, any integer $n \ge 3$, any ordered sequence $A = (a_1 < \dots < a_p)$ ($p \ge 1$) of nonzero vectors in $\K^n$ supported on $\{1,2\}$ with nonzero coordinate sums and parallel-class partition $\pi$, and any apex-over-path multigraph $G$ on $[n]$ with apex-edge multiplicities $q_j \ge 0$ for $\{1,j\}$ ($2 \le j \le n$, $q_n \ge 1$) and path-edge multiplicities $m_i \ge 1$ for $\{i,i+1\}$ ($2 \le i \le n-1$), ordered lexicographically with $A$ preceding $E(G)$. Let $\cN(A,G)$ be the ordered vector matroid of $[A \mid N(G)]$ and let $M = \cN(A,G)^*$. We prove analytically:
+We resolve Dall's conjecture affirmatively in full generality, establish an exact necessary and sufficient condition on the parallel-class pattern of the block $A$ (replacing $N'$), and prove a sharp conditional non-apex chord obstruction on the graph $G$ (replacing $C_n^2 \cup D$). Over any field $\K$, for any $n \ge 3$, any ordered block $A = (a_1 < \dots < a_p)$ ($p \ge 1$) of nonzero vectors supported on $\{1,2\}$ with nonzero coordinate sums in $\K$ and parallel-class partition $\pi$, and any apex-over-path multigraph $G(q,m)$ on $[n]$ with apex multiplicities $q_j \ge 0$ ($2 \le j \le n$, $q_n \ge 1$) and path multiplicities $m_i \ge 1$ ($2 \le i \le n-1$), ordered lexicographically with $A$ preceding $E(G)$, we prove:
 \begin{enumerate}
-\item \textbf{(General Perfection and Dall's Conjecture)} If $\pi$ belongs to one of the four families $\cF_p = \{0^p\} \cup \{0^k 1^{p-k} : 1 \le k \le p-1\} \cup \{(0,1,0^{p-2}) : p \ge 3\} \cup \{(0,1,2^{p-2}) : p \ge 3\}$, then $M = \cN(A,G)^*$ is internally perfect (hence satisfies Stanley's conjecture). Because Dall's block $N'$ has pattern $(0,1,2,2) \in \cF_4$ and nonzero coordinate sums and $2\times 2$ determinants over $\R$ (and every field of characteristic not in $\{2,3\}$), Dall's Conjecture~6.2 holds unconditionally for all $n \ge 3$ and all $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$ (covering both $D \subseteq \{(1,i) : 3 \le i \le n-1\}$ and the case where $(1,2)$ or $(1,n)$ is duplicated).
-\item \textbf{(Exact Partition Formula)} An explicit four-case formula for the reverse-greedy basis $K_f = \maxB_{\cN}(U \setminus \{f\})$ and the part $T(B;f) = \EP_{\cN}(K_f) \setminus K_0$ for every basis $B = E \setminus K$ of $M$ and every $f \in S(B)$.
-\item \textbf{(Complete Sharpness)} For every $n \ge 3$ and every such apex-over-path multigraph $G$, $M = \cN(A,G)^*$ is internally perfect with respect to the canonical order \emph{if and only if} $\pi \in \cF_p$. Moreover, for every $n \ge 4$, every $A$ ($p \ge 1$), every apex-over-path multigraph $G$ with $q_2, q_n \ge 1$, and every non-apex chord $(u,v)$ with $2 \le u$ and $u+2 \le v \le n$ such that $m_u \ge 2$, adding a copy of $(u,v)$ to $G$ under the lexicographical order produces a dual matroid $M = \cN(A, G+(u,v))^*$ that is not internally perfect.
-\item \textbf{(Top $h$-Vector Entry)} When $\pi = (0,1,2^{p-2})$ ($p \ge 3$), $m_i \ge 2$ for all $2 \le i \le n-1$, $q_2 \ge 1$, and $q_n \ge 2$, letting $2 = d_0 < d_1 < \dots < d_r < d_{r+1} = n$ be the vertices in $\{2,\dots,n\}$ with $q_j \ge 1$, we have $h_{\rk(M)}(M) = 3 \prod_{t=0}^{r} (d_{t+1} - d_t + 1)$; in particular $h_{\rk(M)}(\cN_{n,\emptyset}^*) = 3(n-1) \ge 6$.
+\item $M = \cN(A,G)^*$ (after deleting any loops, which preserves ordered bases, internal perfection, and the independence-complex $h$-vector) is internally perfect if and only if $\pi$ lies in the family $\cF_p$ of four canonical pattern types (all-parallel, prefix-suffix, singleton exception at position~$2$, or Dall type $012^{p-2}$).
+\item Dall's block $N'$ has nonzero coordinate sums ($3,2,4,4$) over every field of characteristic not in $\{2,3\}$ and nonzero pairwise $2\times 2$ determinants between distinct parallel classes ($\det[a_r,a_s] \neq 0$ iff $\{r,s\} \neq \{3,4\}$) over every field of characteristic not equal to~$2$, giving pattern $0122 \in \cF_4$. Thus Dall's Conjecture~6.2 holds unconditionally for all $n \ge 3$ and all $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$ (whether or not $(1,2)$ or $(1,n)$ is duplicated).
+\item An explicit four-case formula yields the reverse-greedy basis $K_f = \maxB_{\cN}(U \setminus \{f\})$ and principal part $T(B;f)$ for every basis $B$ of $M$ and every $f \in S(B)$ under arbitrary $\pi$.
+\item Adding any non-apex chord $(u,v)$ ($2 \le u$, $u+2 \le v \le n$) when $q_2, q_n \ge 1$ and $m_u \ge 2$ yields a non-perfect dual matroid under the canonical order.
+\item When $\pi = 012^{p-2}$ ($p \ge 3$), $m_i \ge 2$ ($2 \le i \le n-1$), $q_2 \ge 1$, and $q_n \ge 2$, the top $h$-vector entry is $h_{\rk(M)}(M) = 3 \prod_{t=0}^r (d_{t+1} - d_t + 1)$, where $2 = d_0 < d_1 < \dots < d_{r+1} = n$ are the vertices in $\{2,\dots,n\}$ with $q_j \ge 1$; in particular $h_{\rk(M)}(\cN_{n,\emptyset}^*) = 3(n-1) \ge 6$.
 \end{enumerate}
 
-All main results are proved analytically in full detail. In addition, we verify the combinatorial core in Pure-\texttt{Init} Lean~4.36.0 ($55$ audited declarations, zero \texttt{sorry}, zero warnings, axioms contained in $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, checked by \texttt{leanchecker --fresh}), and cross-check finite instances with exact integer/rational Python verification (AST-verified zero-float), $50$-digit \texttt{mpmath} checks, and \texttt{pytest -W error}. The exact boundary between analytical proofs, Lean-formalized statements, and finite computational checks is documented in Section~\ref{sec:verification} and Appendix~\ref{app:lean}.
+All results are proved analytically. Section~\ref{sec:verification} and Appendix~\ref{app:lean} separate the analytical proofs from a Pure-\texttt{Init} Lean~4.36.0 formalization of the combinatorial core ($55$ audited declarations, zero \texttt{sorry}, zero warnings, checked by \texttt{leanchecker --fresh}) and exact finite Python, \texttt{mpmath}, and \texttt{pytest} checks.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-In 1977, Richard Stanley conjectured that the $h$-vector of the independence complex of any finite matroid is a pure $\cO$-sequence, that is, the degree sequence of a finite multicomplex whose maximal monomials all share the same degree. In 2017, Aaron Dall~\cite{Dall2017} introduced the class of \emph{internally perfect matroids} using Michel Las Vergnas' internal order on the bases of an ordered matroid, and proved that every internally perfect matroid satisfies Stanley's conjecture because its internal order is isomorphic to a pure order ideal.
+In 1977, Richard Stanley conjectured that the $h$-vector of the independence complex of any finite matroid is a pure $\cO$-sequence, that is, the degree sequence of a finite multicomplex whose maximal monomials all share the same degree~\cite{Stanley1977}. In 2017, Aaron Dall~\cite{Dall2017} introduced the class of \emph{internally perfect matroids} via Michel Las Vergnas' internal order on matroid bases~\cite{LasVergnas2001}, and proved (\cite[Theorem~5.1, label \texttt{theorem:perfectImpliesStanley}]{Dall2017}) that every internally perfect matroid satisfies Stanley's conjecture because its internal order is isomorphic to a pure order ideal.
 
-To demonstrate that internally perfect matroids form a genuinely new class distinct from previously known families (rank-$2$, cographic, transversal, lattice-path, paving, truncation, and other classes surveyed in~\cite[Section~6]{Dall2017}), Dall constructed an infinite family of ordered vector matroids $\cN_{n,D}$ and their duals $M = (\cN_{n,D})^*$. For $n \ge 3$ and a subset $D$ of chords from vertex~$1$ in $[n] = \{1,\dots,n\}$, let $G_{n,D}$ be the multigraph obtained from the double cycle $C_n^2$ (two parallel copies of each edge $\{i,i+1\}$ for $1 \le i \le n-1$ and of $\{1,n\}$) by adding the edges in $D$. Orient each edge $\{i,j\}$ as $i \to j$ for $i < j$, order all edges lexicographically by their endpoint pairs (with any fixed order within each parallel class), and let $N(n,D)$ be the $n \times |E(G_{n,D})|$ signed vertex-edge incidence matrix of $G_{n,D}$. (Negating any column leaves the vector matroid unchanged, so the choice $e_i - e_j$ versus $e_j - e_i$ is immaterial.) Let $N'$ be the $n \times 4$ matrix whose first two rows are
+To show that internally perfect matroids form a genuinely new class distinct from previously known families~\cite[Section~6]{Dall2017}, Dall constructed an infinite family of ordered vector matroids $\cN_{n,D}$ and their duals $M = (\cN_{n,D})^*$. For $n \ge 3$ and a subset $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$ of chords from vertex~$1$ in $[n] = \{1,\dots,n\}$, let $G_{n,D}$ be the multigraph obtained from the double cycle $C_n^2$ (two parallel copies of each edge $\{i,i+1\}$ for $1 \le i \le n-1$ and of $\{1,n\}$) by adding the edges in $D$. Orient each edge $\{i,j\}$ as $i \to j$ for $i < j$, order all edges lexicographically by their endpoint pairs (with any fixed order within each parallel class), and let $N(n,D)$ be the $n \times |E(G_{n,D})|$ signed vertex-edge incidence matrix of $G_{n,D}$. (Negating any column leaves the vector matroid unchanged, so the choice $e_i - e_j$ versus $e_j - e_i$ is immaterial.) Let $N'$ be the $n \times 4$ matrix whose first two rows are
 \[
 \begin{pmatrix}
 2 & 1 & 3 & 3\\
 1 & 1 & 1 & 1
 \end{pmatrix}
 \]
-and whose remaining $n-2$ rows are identically zero. Setting $\cN_{n,D} = [N' \mid N(n,D)]$ over $\R$ with the column ordering from left to right, Dall verified computationally for $n \le 7$ and posed the following conjecture (\cite[Conjecture~6.2, label \texttt{conjecture:newPerfects}]{Dall2017}):
+and whose remaining $n-2$ rows are identically zero. Setting $\cN_{n,D} = [N' \mid N(n,D)]$ over $\R$ with the column ordering from left to right, Dall reported computational verification for $n \le 7$ and posed the following conjecture (\cite[Conjecture~6.2, label \texttt{conjecture:newPerfects}]{Dall2017}):
 
 \begin{quote}
 \emph{For $n \ge 3$, let $M$ be the dual of the ordered matroid $\cN_{n,D}$ defined above. Then $M$ is internally perfect.}
 \end{quote}
 
-We pause to verify that this interpretation of $N(n,D)$ as the \emph{signed} incidence matrix matches Dall's worked example $n = 3$, $D = \emptyset$ verbatim: with $A = ((2,1,0),(1,1,0),(3,1,0),(3,1,0))$ and signed edge columns $e_i - e_j$ ($i < j$), the dual $M = (\cN_{3,\emptyset})^*$ has rank $7$ on $10$ elements, $68$ bases, initial basis $B_0 = \{1,2,3,5,6,7,9\}$, $h$-vector $(1,3,6,10,13,15,14,6)$, and exact maximal bases $379^{1256}, 379^{1258}, 379^{1456}, 379^{1458}, 379^{2456}, 379^{2458}$, matching~\cite[Example~3, Section~6]{Dall2017} entry for entry. (By contrast, the unsigned incidence matrix of $C_3^2$ gives initial basis $\{1,2,3,4,5,7,9\}$, $h$-vector $(1,3,6,10,14,16,13,5)$, and $16$ non-perfect bases.)
+\emph{Indexing and sign check against Dall's worked example.} Under the signed incidence convention $e_i - e_j$ ($i < j$) for $n = 3$, $D = \emptyset$, the ground set has $10$ elements (one-based indices $1,\dots,10$): $N'$ occupies $\{1,2,3,4\}$ and $C_3^2$ occupies $\{5,6\}$ (edge $(1,2)$), $\{7,8\}$ (edge $(1,3)$), and $\{9,10\}$ (edge $(2,3)$). The dual $M = (\cN_{3,\emptyset})^*$ has rank $7$, $68$ bases, initial basis $B_0 = \{1,2,3,5,6,7,9\}$, $h$-vector $(1,3,6,10,13,15,14,6)$, and six maximal bases, each with $S(B) = \{4,8,10\}$ and respective $T(B)$ given by
+\[
+2367,\quad 2369,\quad 2567,\quad 2569,\quad 3567,\quad 3569.
+\]
+(Note that shifting every one-based index down by~$1$ gives $S(B) = \{3,7,9\}$ and
+\[
+T(B) \in \{1256,\; 1258,\; 1456,\; 1458,\; 2456,\; 2458\},
+\]
+matching the printed labels $379^{1256}$, $379^{1258}$, $379^{1456}$, $379^{1458}$, $379^{2456}$, $379^{2458}$ in~\cite[Example~3, Section~6]{Dall2017}, which uses zero-based indexing relative to our one-based convention. By contrast, the unsigned incidence matrix of $C_3^2$ produces initial basis $\{1,2,3,4,5,7,9\}$, $h$-vector $(1,3,6,10,14,16,13,5)$, and $16$ non-perfect bases.)
 
 \subsection{General Setup}
 
 Fix a field $\K$, an integer $n \ge 3$, and an integer $p \ge 1$.
 \begin{itemize}
-\item Let $A = (a_1 < \dots < a_p)$ be an ordered sequence of $p$ nonzero vectors in $\K^n$, each supported on $\{1,2\}$ (so $(a_r)_v = 0$ for all $v \ge 3$) and having nonzero coordinate sum $(a_r)_1 + (a_r)_2 \neq 0$ in $\K$. Two vectors $a_r, a_s \in A$ are \emph{parallel} (written $a_r \parallel a_s$) if they are linearly dependent over $\K$, equivalently $(a_r)_1 (a_s)_2 - (a_r)_2 (a_s)_1 = 0$. Write $\pi : [p] \to \N$ for any map encoding this equivalence relation ($\pi(r) = \pi(s) \iff a_r \parallel a_s$), and let $P^* := \{r \in [p] : \pi(r) = \pi(p)\}$ be the parallel class of the last element $a^* := a_p$.
-\item Let $G = G(q,m)$ be a multigraph on vertex set $[n]$ specified by apex-edge multiplicities $q_j \ge 0$ for $\{1,j\}$ ($2 \le j \le n$) with $q_n \ge 1$, and path-edge multiplicities $m_i \ge 1$ for $\{i,i+1\}$ ($2 \le i \le n-1$). Write $Q_j$ for the parallel class of $q_j$ copies of $e_1 - e_j$, $P_i$ for the parallel class of $m_i$ copies of $e_i - e_{i+1}$, $Q := \bigsqcup_{j=2}^n Q_j$, and $P := \bigsqcup_{i=2}^{n-1} P_i$. For unified notation, also set $P_n := Q_n$, $Q_{\le i} := \bigsqcup_{j=2}^i Q_j$, and denote the largest element of $P_i$ by $p_i^*$ for every $2 \le i \le n$ (so $p_n^* = r_n^* := \max Q_n$).
+\item Let $A = (a_1 < \dots < a_p)$ be an ordered sequence of $p$ nonzero vectors in $\K^n$, each supported on $\{1,2\}$ (so $(a_r)_v = 0$ for all $v \ge 3$) and having nonzero coordinate sum $(a_r)_1 + (a_r)_2 \neq 0$ in $\K$. Two vectors $a_r, a_s \in A$ are \emph{parallel} (written $a_r \parallel a_s$) if they are linearly dependent over $\K$, equivalently $(a_r)_1 (a_s)_2 - (a_r)_2 (a_s)_1 = 0$. Fix a map $\pi : [p] \to \N$ encoding this equivalence relation ($\pi(r) = \pi(s) \iff a_r \parallel a_s$). Write $c^* := \pi(p)$, $a^* := a_p$, let $P^* := \{r \in [p] : \pi(r) = c^*\} \subseteq [p]$ be the index set of the parallel class of $a^*$, and let $P^*_A := \{a_r : r \in P^*\} \subseteq A$ be the corresponding set of columns.
+\item Let $G = G(q,m)$ be a multigraph on vertex set $[n]$ specified by apex-edge multiplicities $q_j \ge 0$ for $\{1,j\}$ ($2 \le j \le n$) with $q_n \ge 1$, and path-edge multiplicities $m_i \ge 1$ for $\{i,i+1\}$ ($2 \le i \le n-1$). Write $Q_j$ for the parallel class of $q_j$ copies of $e_1 - e_j$, $P_i$ for the parallel class of $m_i$ copies of $e_i - e_{i+1}$, $Q := \bigsqcup_{j=2}^n Q_j$, and $P := \bigsqcup_{i=2}^{n-1} P_i$. For unified notation, set $P_n := Q_n$, $Q_{\le i} := \bigsqcup_{j=2}^i Q_j$, $Q_{> i} := \bigsqcup_{j=i+1}^n Q_j$ (so $Q_{>n} = \emptyset$), and denote the largest element of $P_i$ by $p_i^*$ for every $2 \le i \le n$ (so $p_n^* = r_n^* := \max Q_n$).
 \item Equip the ground set $E := A \sqcup Q \sqcup P$ with the linear order
 \[
 a_1 < \dots < a_p < Q_2 < Q_3 < \dots < Q_n < P_2 < P_3 < \dots < P_{n-1},
@@ -95,27 +106,29 @@ with an arbitrary fixed linear order inside each parallel class $Q_j$ and $P_i$.
 \end{itemize}
 Let $\cN = \cN(A,G)$ be the ordered vector matroid over $\K$ represented by the columns of $[A \mid N(G)]$, where $N(G)$ is the signed vertex-edge incidence matrix of $G$ oriented $u \to v$ for $u < v$, and let $M = \cN(A,G)^*$ be its dual ordered matroid.
 
-Define the family $\cF_p$ of valid parallel-class patterns on $[p]$ to consist of all $\pi : [p] \to \N$ falling into one of the following four types (writing $c^* := \pi(p)$):
+Define the family $\cF_p$ of valid parallel-class patterns on $[p]$ to consist of all $\pi : [p] \to \N$ falling into one of the following four types (canonical words such as $0122$ are understood up to relabeling of parallel classes):
 \begin{enumerate}
 \item[(i)] \emph{All parallel} ($0^p$): $\pi(r) = c^*$ for all $r \in [p]$.
 \item[(ii)] \emph{Prefix-suffix} ($0^k 1^{p-k}$): there exists $1 \le k \le p-1$ with $\pi(1) \neq c^*$, $\pi(r) = \pi(1)$ for all $1 \le r \le k$, and $\pi(r) = c^*$ for all $k+1 \le r \le p$.
 \item[(iii)] \emph{Singleton exception at position $2$} ($010^{p-2}$): $p \ge 3$, $\pi(1) = c^*$, $\pi(2) \neq c^*$, and $\pi(r) = c^*$ for all $3 \le r \le p$.
 \item[(iv)] \emph{Dall type} ($012^{p-2}$): $p \ge 3$, $\pi(1) \neq c^*$, $\pi(2) \neq c^*$, $\pi(1) \neq \pi(2)$, and $\pi(r) = c^*$ for all $3 \le r \le p$.
 \end{enumerate}
-Notice that for $p \le 3$, every partition of $[p]$ belongs to $\cF_p$; for $p \ge 4$, exactly $p + 2$ canonical set partitions belong to $\cF_p$. (In particular, for $p = 4$, the $6$ valid patterns are $0000, 0001, 0011, 0100, 0111, 0122$, and Dall's block $N'$ has pattern $0122$.)
+For $p = 1, 2, 3$, all $1, 2, 5$ set partitions of $[p]$ belong to $\cF_p$; for $p \ge 4$, exactly $p + 2$ canonical set partitions belong to $\cF_p$. In particular, for $p = 4$, the $6$ valid canonical patterns among the $15$ partitions are $0000, 0001, 0011, 0100, 0111, 0122$, and Dall's block $N'$ has pattern $0122$.
 
 \subsection{Statements of Main Theorems}
+
+In what follows, when $M$ has loops (elements in no basis, which occur whenever $\cN$ has coloops; e.g., $p = 1$ makes $a_1$ a coloop of $\cN$ and hence a loop of $M$), internal perfection and the internal order are understood on the loopless ordered matroid $M \setminus \cL(M)$ obtained by deleting all loops of $M$. As verified in Section~\ref{sec:prelim}, loop deletion leaves the ordered bases, fundamental cocircuits, internal activities, and independence-complex $h$-vector unchanged.
 
 \begin{theorem}[Generalized Perfection]\label{thm:main}
 Let $\K$ be any field, $n \ge 3$, $p \ge 1$, $A$ as above with parallel-class partition $\pi \in \cF_p$, and $G = G(q,m)$ an apex-over-path multigraph with $q_n \ge 1$ and $m_i \ge 1$ for all $2 \le i \le n-1$. Then the dual ordered matroid $M = \cN(A,G)^*$ is internally perfect with respect to the canonical order on $E$, and consequently satisfies Stanley's pure $\cO$-sequence conjecture.
 \end{theorem}
 
 \begin{corollary}[Resolution of Dall's Conjecture~6.2]\label{cor:dall}
-For every integer $n \ge 3$ and every subset $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$ (whether or not $D$ may contain $(1,2)$ or $(1,n)$), the dual matroid $M = (\cN_{n,D})^*$ is internally perfect over $\R$ (and over every field of characteristic not in $\{2,3\}$) with respect to the canonical order, and satisfies Stanley's pure $\cO$-sequence conjecture.
+For every integer $n \ge 3$ and every subset $D \subseteq \{(1,i) : i \in [n]\setminus\{1\}\}$ (covering both $D \subseteq \{(1,i) : 3 \le i \le n-1\}$ and the case where $(1,2)$ or $(1,n)$ is duplicated), the dual matroid $M = (\cN_{n,D})^*$ is loopless and internally perfect over $\R$ (and over every field of characteristic not in $\{2,3\}$) with respect to the canonical order, and satisfies Stanley's pure $\cO$-sequence conjecture.
 \end{corollary}
 
 \begin{theorem}[Exact Four-Case Partition Formula]\label{thm:formula}
-Under the hypotheses of Theorem~\ref{thm:main}, the lex-greatest basis of $\cN$ is $K_0 = \{a^*, p_2^*, \dots, p_{n-1}^*, p_n^*\}$, so $B_0 = E \setminus K_0$. For any basis $B = S^T_A$ of $M$ with complement $K = E \setminus B \in \cB(\cN)$ and $U := E \setminus T \supseteq K_0$, let $K_f := \maxB_{\cN}(U \setminus \{f\})$ for each $f \in S$. Then $T(B;f) = \EP_{\cN}(K_f) \setminus K_0 \subseteq T$, the sets $\{T(B;f) : f \in S\}$ partition $T$, and each $K_f$ and $T(B;f)$ is given by the exact four-case rule:
+Let $\K$, $n \ge 3$, $p \ge 1$, $A$ (with \emph{arbitrary} parallel-class partition $\pi$), and $G = G(q,m)$ ($q_n \ge 1$, $m_i \ge 1$ for $2 \le i \le n-1$) be as in the general setup. The lex-greatest basis of $\cN$ is $K_0 = \{a^*, p_2^*, \dots, p_{n-1}^*, p_n^*\}$, so $B_0 = E \setminus K_0$. For any basis $B = S^T_I$ of $M$ with complement $K = E \setminus B \in \cB(\cN)$ and $U := E \setminus T \supseteq K_0$, let $K_f := \maxB_{\cN}(U \setminus \{f\})$ for each $f \in S$. Then $T(B;f) = \EP_{\cN}(K_f) \setminus K_0 \subseteq T$, and each $K_f$ and $T(B;f)$ is given by the exact four-case rule:
 \begin{enumerate}
 \item \textbf{Case 1 ($f = a^*$):} $K_{a^*} = \{\hat{a}\} \cup (K_0 \setminus \{a^*\})$ where $\hat{a} = \max(U \cap (A \setminus \{a^*\}))$, and
 \[
@@ -129,23 +142,23 @@ T(B; p_i^*) = \{t \in T \cap P_i : t > p_i'\}.
 \[
 T(B; p_i^*) = \bigl(T \cap (P_i \setminus Q_n)\bigr) \;\sqcup\; \{t \in T \cap Q_{\le i} : t > q_i^*\}.
 \]
-\item \textbf{Case 4 ($f = p_i^*$, $2 \le i \le n$, with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) = \emptyset$):} $K_{p_i^*} = (K_0 \setminus \{p_i^*\}) \cup \{a^\dagger\}$ where $a^\dagger = \max(U \cap (A \setminus P^*))$ (which necessarily exists), and
+\item \textbf{Case 4 ($f = p_i^*$, $2 \le i \le n$, with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) = \emptyset$):} $K_{p_i^*} = (K_0 \setminus \{p_i^*\}) \cup \{a^\dagger\}$ where $a^\dagger = \max(U \cap (A \setminus P^*_A))$ (which necessarily exists), and
 \[
-T(B; p_i^*) = \{t \in T \cap (A \setminus P^*) : t > a^\dagger\} \;\sqcup\; (T \cap Q_{\le i}) \;\sqcup\; \bigl(T \cap (P_i \setminus Q_n)\bigr).
+T(B; p_i^*) = \{t \in T \cap (A \setminus P^*_A) : t > a^\dagger\} \;\sqcup\; (T \cap Q_{\le i}) \;\sqcup\; \bigl(T \cap (P_i \setminus Q_n)\bigr).
 \]
 \end{enumerate}
-Note that in Cases~3 and~4, the set $P_i \setminus Q_n$ equals $P_i$ if $i < n$ and $\emptyset$ if $i = n$.
+(In Cases~3 and~4, $P_i \setminus Q_n = P_i$ if $i < n$ and $\emptyset$ if $i = n$.) Moreover, if $\pi \in \cF_p$, then the indexed sets $\{T(B; f) : f \in S\}$ (empty parts allowed) are pairwise disjoint for distinct $f, g \in S$ and their union equals $T$.
 \end{theorem}
 
-\begin{theorem}[Complete Sharpness of Both Hypotheses]\label{thm:sharp}
+\begin{theorem}[Sharpness of Both Hypotheses]\label{thm:sharp}
 \begin{enumerate}
 \item[(a)] \textbf{(Exact characterization of $A$)} For every field $\K$, every $n \ge 3$, every $p \ge 1$, every valid sequence $A$ with parallel-class partition $\pi$, and every apex-over-path multigraph $G(q,m)$ with $q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$), the dual matroid $M = \cN(A,G)^*$ is internally perfect with respect to the canonical order if and only if $\pi \in \cF_p$.
-\item[(b)] \textbf{(Non-apex chord obstruction)} For every field $\K$, every $n \ge 4$, every valid sequence $A$ ($p \ge 1$), every apex-over-path multigraph $G(q,m)$ with $q_2, q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$), and every non-apex chord $(u,v)$ with $2 \le u$ and $u + 2 \le v \le n$ such that $m_u \ge 2$, adding one or more copies of the edge $e_u - e_v$ to $G(q,m)$ (placed in its lexicographical position strictly between $P_u$ and $P_{u+1}$) yields a dual matroid $M = \cN(A, G(q,m) + (u,v))^*$ that is \emph{not} internally perfect with respect to the canonical order.
+\item[(b)] \textbf{(Conditional non-apex chord obstruction)} For every field $\K$, every $n \ge 4$, every valid sequence $A$ ($p \ge 1$), every apex-over-path multigraph $G(q,m)$ with $q_2, q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$), and every non-apex chord $(u,v)$ with $2 \le u$ and $u + 2 \le v \le n$ such that $m_u \ge 2$, adding a nonempty parallel class $C$ of copies of $e_u - e_v$ to $G(q,m)$ (placed in its lexicographical position strictly between $P_u$ and $P_{u+1}$) yields a dual matroid $M = \cN(A, G(q,m) + C)^*$ that is \emph{not} internally perfect with respect to the canonical order.
 \end{enumerate}
 \end{theorem}
 
 \begin{corollary}[Exact Top $h$-Vector Entry]\label{cor:htop}
-Let $\K$, $n \ge 3$, $p \ge 3$, and $A$ satisfy $\pi \in \{(0,1,2^{p-2})\}$, and let $G = G(q,m)$ satisfy $m_i \ge 2$ for all $2 \le i \le n-1$, $q_2 \ge 1$, and $q_n \ge 2$. Write $2 = d_0 < d_1 < \dots < d_r < d_{r+1} = n$ for all indices $j \in \{2,\dots,n\}$ with $q_j \ge 1$. Then the top entry of the $h$-vector of $M = \cN(A,G)^*$ (equivalently, the number of maximal monomials in the pure $\cO$-sequence realized by the internal order of $M$) is
+Let $\K$, $n \ge 3$, $p \ge 3$, and $A$ satisfy $\pi = 012^{p-2}$ (up to class relabeling), and let $G = G(q,m)$ satisfy $m_i \ge 2$ for all $2 \le i \le n-1$, $q_2 \ge 1$, and $q_n \ge 2$. Write $2 = d_0 < d_1 < \dots < d_r < d_{r+1} = n$ for all indices $j \in \{2,\dots,n\}$ with $q_j \ge 1$. Then the top entry of the $h$-vector of $M = \cN(A,G)^*$ (equivalently, the number of maximal monomials in the pure $\cO$-sequence realized by the internal order of $M$) is
 \[
 h_{\rk(M)}(M) = 3 \prod_{t=0}^{r} (d_{t+1} - d_t + 1).
 \]
@@ -153,35 +166,39 @@ In particular, for Dall's family with $D = \emptyset$, we have $h_{\rk(M)}(\cN_{
 \end{corollary}
 
 \begin{remark}
-The hypothesis $m_u \ge 2$ in Theorem~\ref{thm:sharp}(b) is sharp: for $n = 4$, $p = 1$, and the simple $4$-cycle $C_4$ ($m_2 = m_3 = q_2 = q_4 = 1$, $q_3 = 0$) plus the chord $(2,4)$, the resulting dual matroid has $8$ bases and is internally perfect (verified by \texttt{test\_matroids.py}).
+The hypothesis $m_u \ge 2$ in Theorem~\ref{thm:sharp}(b) is sharp. Take $n = 4$, $p = 1$, and the simple $4$-cycle $C_4$ ($m_2 = m_3 = q_2 = q_4 = 1$, $q_3 = 0$) plus the chord $(2,4)$. Then $G$ has $8$ spanning trees, so $M = \cN(A, C_4 + (2,4))^*$ has rank $6 - 4 = 2$ (and one loop, namely $a_1$). After deleting the loop, every rank-$2$ ordered matroid is internally perfect by~\cite[Proposition~3.4]{Dall2017} (since $|S| \in \{0,1,2\}$, and when $|S| = 2$ we necessarily have $T = \emptyset$).
 \end{remark}
 
-\section{Preliminaries and Basis Characterization}
+\section{Preliminaries and Basis Characterization}\label{sec:prelim}
 
-\subsection{Internal Perfection via Dual External Activity}
+\subsection{Internal Perfection, Loops, and Dual External Activity}
 
-We recall the definitions from~\cite{Dall2017} for a loopless ordered matroid $M = (E, \cB(M), <)$ with lex-least basis $B_0 = B_0(M)$. For a basis $B \in \cB(M)$ and $b \in B$, the fundamental cocircuit $C_M^*(B; b)$ is $\{b\} \cup \{e \in E \setminus B : (B \setminus \{b\}) \cup \{e\} \in \cB(M)\}$. The element $b$ is \emph{internally passive} in $B$ if $b \neq \min C_M^*(B; b)$, and we write $\IP_M(B)$ for the set of internally passive elements of $B$. Partition $\IP_M(B) = S(B) \sqcup T(B)$ where $S(B) := \IP_M(B) \setminus B_0$ and $T(B) := \IP_M(B) \cap B_0$. For any independent set $I$ of $M$, let $\minB_M(I)$ denote the lexicographically least basis of $M$ containing $I$. For each $f \in S(B)$, the \emph{$f$-part} of $T(B)$ is
+We recall the definitions from~\cite{Dall2017} for a loopless ordered matroid $M = (E, \cB(M), <)$ with lex-least basis $B_0 = B_0(M)$. For a basis $B \in \cB(M)$ and $b \in B$, the fundamental cocircuit $C_M^*(B; b)$ is $\{b\} \cup \{e \in E \setminus B : (B \setminus \{b\}) \cup \{e\} \in \cB(M)\}$. The element $b$ is \emph{internally passive} in $B$ if $b \neq \min C_M^*(B; b)$, and \emph{internally active} otherwise. Write $\IP_M(B)$ and $\IA_M(B)$ for the sets of internally passive and internally active elements of $B$, respectively, and partition $\IP_M(B) = S(B) \sqcup T(B)$ where $S(B) := \IP_M(B) \setminus B_0$ and $T(B) := \IP_M(B) \cap B_0$. We write $B = S^T_I$ with $I = \IA_M(B)$ to display this tripartition of $B$.
+
+For any independent set $J$ of $M$, let $\minB_M(J)$ denote the lexicographically least basis of $M$ containing $J$. For each $f \in S(B)$, the \emph{$f$-part} of $T(B)$ is
 \[
 T(B; f) := \IP_M\bigl(\minB_M(\{f\} \cup T(B))\bigr) \cap B_0.
 \]
-A basis $B$ is \emph{internally perfect} if the sets $\{T(B;f) : f \in S(B)\}$ are pairwise disjoint and their union equals $T(B)$. (It is \emph{abundant} if the union equals $T(B)$ with a nonempty pairwise intersection, and \emph{deficient} if the union is a proper subset of $T(B)$.) The ordered matroid $M$ is \emph{internally perfect} if every basis $B \in \cB(M)$ is internally perfect.
+A basis $B$ is \emph{internally perfect} if the indexed family $\{T(B; f) : f \in S(B)\}$ (where empty parts are permitted) satisfies $T(B; f) \cap T(B; g) = \emptyset$ for all distinct $f, g \in S(B)$ and $\bigcup_{f \in S(B)} T(B; f) = T(B)$. It is \emph{abundant} if the union equals $T(B)$ and two distinct parts intersect, and \emph{deficient} if the union is a proper subset of $T(B)$. The ordered matroid $M$ is \emph{internally perfect} if every basis $B \in \cB(M)$ is internally perfect.
 
-Now let $\cN = M^*$ be the dual ordered matroid on the same ground set $E$ with the same linear order $<$, and let $K := E \setminus B \in \cB(\cN)$ be the complement of $B$. The following standard duality dictionary is immediate from $C_M^*(B; b) = C_{\cN}(K; b)$:
+\emph{Handling loops.} For an arbitrary ordered matroid $M$ with loop set $\cL(M)$, no loop appears in any basis, in any fundamental cocircuit $C_M^*(B; b)$, or in any independent set. Consequently, deleting $\cL(M)$ preserves the ordered set of bases, the sets $S(B)$, $T(B)$, $\IA_M(B)$, and $T(B; f)$, the internal order, and the independence-complex $h$-vector verbatim. Thus we define an ordered matroid $M$ with loops to be internally perfect if the loopless matroid $M \setminus \cL(M)$ is internally perfect; Dall's Theorem~5.1 then applies directly to $M \setminus \cL(M)$ and yields a pure $\cO$-sequence realizing $h(M)$.
+
+Now let $\cN = M^*$ be the dual ordered matroid on $E$ with the same order $<$, and let $K := E \setminus B \in \cB(\cN)$. Note that loops of $M$ are precisely coloops of $\cN$, which belong to every basis $K$ and never belong to $E \setminus K$ or $\EP_{\cN}(K)$, so the duality dictionary below holds verbatim even when $\cL(M) \neq \emptyset$:
 \begin{itemize}
 \item $K_0 := E \setminus B_0$ is the lexicographically greatest basis of $\cN$ (computed by scanning $E$ from largest to smallest element and greedily retaining each element that preserves independence).
 \item An element $b \in E \setminus K$ lies in $\IP_M(B)$ if and only if $b$ is \emph{externally passive} in $\cN$ with respect to $K$, i.e., there exists $e \in K$ with $e < b$ such that $e \in C_{\cN}(K; b)$ (equivalently $(K \setminus \{e\}) \cup \{b\} \in \cB(\cN)$). Writing $\EP_{\cN}(K)$ for this set, we have
 \[
 S(B) = \EP_{\cN}(K) \cap K_0, \qquad T(B) = \EP_{\cN}(K) \setminus K_0.
 \]
-\item Setting $U := E \setminus T(B)$, we have $K_0 \subseteq U$ and $K \subseteq U$. For any subset $I \subseteq E$ contained in a basis of $M$, $\minB_M(I) = E \setminus \maxB_{\cN}(E \setminus I)$, where $\maxB_{\cN}(X)$ is the lexicographically greatest basis of $\cN$ contained in $X$. Thus for every $f \in S(B)$, setting $K_f := \maxB_{\cN}(U \setminus \{f\})$, we have
+\item Setting $U := E \setminus T(B)$, we have $K_0 \subseteq U$ and $K \subseteq U$. For any subset $J \subseteq E$ contained in a basis of $M$, $\minB_M(J) = E \setminus \maxB_{\cN}(E \setminus J)$, where $\maxB_{\cN}(X)$ is the lexicographically greatest basis of $\cN$ contained in $X$. Thus for every $f \in S(B)$, setting $K_f := \maxB_{\cN}(U \setminus \{f\})$, we have
 \begin{equation}\label{eq:Tf-dual}
 T(B; f) = \EP_{\cN}(K_f) \setminus K_0.
 \end{equation}
-\item The $h$-vector entry $h_d(M)$ counts bases $B \in \cB(M)$ with $|\IP_M(B)| = d$. In particular, the top entry $h_{\rk(M)}(M)$ counts bases $B$ with $\IP_M(B) = B$, equivalently bases $K \in \cB(\cN)$ with $\EP_{\cN}(K) = E \setminus K$ (every non-basis element of $\cN$ is externally passive).
+\item By the standard activity formula for the $h$-vector of a matroid independence complex (e.g.,~\cite{Dall2017,LasVergnas2001}), $h_d(M)$ counts bases $B \in \cB(M)$ with $|\IP_M(B)| = d$. In particular, the top entry $h_{\rk(M)}(M)$ counts bases $B$ with $\IP_M(B) = B$, equivalently bases $K \in \cB(\cN)$ with $\EP_{\cN}(K) = E \setminus K$ (externally-active-free bases of $\cN$).
 \end{itemize}
-Note also that for any $S(B)$ with $|S(B)| = 0$ (so $B = B_0$ and $T(B) = \emptyset$) or $|S(B)| = 1$ (so $K_f = \maxB_{\cN}(U \setminus \{f\})$ satisfies $T(B; f) = T(B)$), $B$ is trivially internally perfect.
+Note also that any basis with $|S(B)| = 0$ (so $B = B_0$, $T(B) = \emptyset$) or $|S(B)| = 1$ (since $B = \minB_M(\IP_M(B))$ gives $K_f = K$ and $T(B; f) = T(B)$) is trivially internally perfect.
 
-\subsection{Exact Basis Characterization of $\cN(A,G)$}
+\subsection{Exact Basis Characterization of \texorpdfstring{$\cN(A,G)$}{N(A,G)}}
 
 \begin{lemma}[Basis Characterization]\label{lem:bases}
 Let $\K$ be any field, $n \ge 3$, $A = (a_1 < \dots < a_p)$ a sequence of nonzero vectors in $\K^n$ supported on $\{1,2\}$ with nonzero coordinate sums, and $G$ any connected multigraph on $[n]$ with signed incidence matrix $N(G)$ (each edge $\{u,v\}$, $u < v$, represented by $e_u - e_v$). Then $\rk(\cN(A,G)) = n$, and a subset $K \subseteq E$ of size $n$ is a basis of $\cN(A,G)$ if and only if one of the following mutually exclusive conditions holds:
@@ -192,160 +209,162 @@ Let $\K$ be any field, $n \ge 3$, $A = (a_1 < \dots < a_p)$ a sequence of nonzer
 \end{lemma}
 
 \begin{proof}
-Let $H_0 := \{x \in \K^n : \sum_{v=1}^n x_v = 0\}$, which has dimension $n - 1$ over $\K$. Every column of $N(G)$ lies in $H_0$. For any acyclic edge set $F \subseteq E(G)$, the columns of $F$ are linearly independent over $\K$ by induction on $|F|$: if $F$ is nonempty, it has a vertex $v$ of degree~$1$, and in any linear relation $\sum_{e \in F} \lambda_e c_e = 0$, the coefficient of the unique edge incident to $v$ appears alone in coordinate~$v$, forcing it to be~$0$. Since $G$ is connected, it has a spanning tree $T_0$ of size $n-1$, so $\spanv(T_0) = H_0$ and $\spanv(E(G)) = H_0$. Because every $a \in A$ has nonzero coordinate sum, $a \notin H_0$, hence $\rk(\cN(A,G)) = n$ and every basis $K$ satisfies $|K \cap A| \ge 1$. On the other hand, every $a \in A$ lies in the $2$-dimensional subspace $\spanv(e_1, e_2)$, so $|K \cap A| \le 2$.
+Let $H_0 := \{x \in \K^n : \sum_{v=1}^n x_v = 0\}$, which has dimension $n - 1$ over $\K$. Every column of $N(G)$ lies in $H_0$. Any acyclic edge set $F \subseteq E(G)$ is linearly independent over $\K$ by induction on $|F|$: if $F \neq \emptyset$, it has a vertex $v$ of degree~$1$, and in any linear relation $\sum_{e \in F} \lambda_e c_e = 0$, the coefficient of the unique edge incident to $v$ appears alone in coordinate~$v$, forcing it to be~$0$. Since $G$ is connected, it contains a spanning tree $T_0$ of size $n-1$, so $\spanv(T_0) = H_0$ and $\spanv(E(G)) = H_0$. Because every $a \in A$ has nonzero coordinate sum, $a \notin H_0$, hence $\rk(\cN(A,G)) = n$ and every basis $K$ satisfies $|K \cap A| \ge 1$. On the other hand, every $a \in A$ lies in the $2$-dimensional subspace $\spanv(e_1, e_2)$, so $|K \cap A| \le 2$.
 
-If $|K \cap A| = 1$, write $K = \{a\} \cup F$ with $|F| = n-1$ and $F \subseteq E(G)$. Since $a \notin H_0$ and $\spanv(F) \subseteq H_0$, $K$ is linearly independent if and only if $F$ is linearly independent, which holds if and only if $F$ is acyclic (a cycle has a nonzero signed $\pm 1$ relation), i.e., a spanning tree of $G$.
+If $|K \cap A| = 1$, write $K = \{a\} \cup F$ with $|F| = n-1$ and $F \subseteq E(G)$. Since $a \notin H_0$ and $\spanv(F) \subseteq H_0$, $K$ is linearly independent iff $F$ is linearly independent, which holds iff $F$ is acyclic (any cycle admits a nonzero signed $\pm 1$ relation), i.e., a spanning tree of $G$.
 
-If $|K \cap A| = 2$, write $K = \{a, a'\} \cup F$ with $|F| = n-2$ and $F \subseteq E(G)$. Linear independence requires $F$ to be acyclic, hence a spanning $2$-forest of $G$ with vertex components $C_1 \sqcup C_2 = [n]$. Consider the linear map $\Phi : \K^n \to \K^2$ given by
+If $|K \cap A| = 2$, write $K = \{a, a'\} \cup F$ with $|F| = n-2$ and $F \subseteq E(G)$. Linear independence requires $F$ to be acyclic, hence a spanning $2$-forest with vertex components $C_1 \sqcup C_2 = [n]$. Define the linear map $\Phi : \K^n \to \K^2$ by
 \[
 \Phi(x) := \Bigl(\sum_{v \in C_1} x_v,\; \sum_{v \in C_2} x_v\Bigr).
 \]
-Choosing $u_1 \in C_1$ and $u_2 \in C_2$, the images $\Phi(e_{u_1}) = (1,0)$ and $\Phi(e_{u_2}) = (0,1)$ show that $\Phi$ is surjective, so $\dim(\ker \Phi) = n - 2$. Every edge of $F$ has both endpoints in the same component, so its column lies in $\ker \Phi$. Since $\dim(\spanv(F)) = |F| = n - 2$, we have $\spanv(F) = \ker \Phi$. Therefore $\{a, a'\} \cup F$ is linearly independent if and only if $\Phi(a)$ and $\Phi(a')$ are linearly independent in $\K^2$.
+Choosing $u_1 \in C_1$ and $u_2 \in C_2$, we have $\Phi(e_{u_1}) = (1,0)$ and $\Phi(e_{u_2}) = (0,1)$, so $\Phi$ is surjective and $\dim(\ker \Phi) = n - 2$. Every edge of $F$ has both endpoints in the same component, so $\spanv(F) \subseteq \ker \Phi$; since $\dim(\spanv(F)) = |F| = n - 2$, we have $\spanv(F) = \ker \Phi$. Thus $\{a, a'\} \cup F$ is linearly independent iff $\Phi(a), \Phi(a')$ are linearly independent in $\K^2$:
 \begin{itemize}
-\item If $1$ and $2$ lie in the same component (say $C_1$), then since $a, a'$ are supported on $\{1,2\}$, we have $\Phi(a) = ((a)_1 + (a)_2, 0)$ and $\Phi(a') = ((a')_1 + (a')_2, 0)$, which are linearly dependent (determinant~$0$).
-\item If $1$ and $2$ lie in distinct components (say $1 \in C_1$ and $2 \in C_2$), then $\Phi(a) = ((a)_1, (a)_2)$ and $\Phi(a') = ((a')_1, (a')_2)$, which are linearly independent in $\K^2$ if and only if $(a)_1 (a')_2 - (a)_2 (a')_1 \neq 0$, i.e., $a$ and $a'$ are non-parallel. \qedhere
+\item If $1, 2$ lie in the same component (say $C_1$), then since $a, a'$ are supported on $\{1,2\}$, $\Phi(a) = ((a)_1 + (a)_2, 0)$ and $\Phi(a') = ((a')_1 + (a')_2, 0)$, which are dependent (determinant~$0$).
+\item If $1, 2$ lie in distinct components (say $1 \in C_1, 2 \in C_2$), then $\Phi(a) = ((a)_1, (a)_2)$ and $\Phi(a') = ((a')_1, (a')_2)$, which are linearly independent iff $(a)_1 (a')_2 - (a)_2 (a')_1 \neq 0$, i.e., $a \not\parallel a'$. \qedhere
 \end{itemize}
 \end{proof}
 
-In particular, for Dall's matrix $N'$ with columns $a_1 = (2,1,0,\dots)$, $a_2 = (1,1,0,\dots)$, $a_3 = (3,1,0,\dots)$, $a_4 = (3,1,0,\dots)$, the coordinate sums are $3, 2, 4, 4$ (nonzero in every field of characteristic not in $\{2,3\}$), and the six pairwise $2\times 2$ determinants $\det[a_i, a_j]$ ($i < j$) are
+For Dall's matrix $N'$ with columns $a_1 = (2,1,0,\dots)$, $a_2 = (1,1,0,\dots)$, $a_3 = (3,1,0,\dots)$, $a_4 = (3,1,0,\dots)$, the coordinate sums are $3, 2, 4, 4$ (nonzero whenever $\operatorname{char}(\K) \notin \{2,3\}$), and the six pairwise $2\times 2$ determinants $\det[a_r, a_s]$ ($r < s$) are
 \[
 (1,2)\mapsto 1,\quad (1,3)\mapsto -1,\quad (1,4)\mapsto -1,\quad (2,3)\mapsto -2,\quad (2,4)\mapsto -2,\quad (3,4)\mapsto 0,
 \]
-which are nonzero if and only if $\{i,j\} \neq \{3,4\}$ in every field of characteristic not equal to~$2$. Thus $\pi = (0,1,2,2) \in \cF_4$.
+which are nonzero iff $\{r,s\} \neq \{3,4\}$ whenever $\operatorname{char}(\K) \neq 2$. Hence $\pi = 0122 \in \cF_4$. Moreover, for $n \ge 3$, every column of $\cN_{n,D}$ belongs to at least one basis complement (every edge of $G_{n,D}$ has multiplicity $\ge 2$ on $C_n$ and every $D$-edge lies in a cycle with $C_n$, while each $a_r$ can be replaced by another $a_s$ in any Type~1 basis), so $\cN_{n,D}$ has no coloops and $M = (\cN_{n,D})^*$ is loopless.
 
 \section{Exact Characterization of Valid Parallel-Class Patterns on \texorpdfstring{$A$}{A}}
 
-Before analyzing the full matroid $\cN(A,G)$, we isolate the purely combinatorial condition on $A$ that drives Case~1 versus Case~4.
-
-For any $p \ge 1$, any map $\pi : [p] \to \N$, and any Type~2 pair $a_1 < a_2$ in $[p]$ with $\pi(a_1) \neq \pi(a_2)$, define the sets (writing $c^* := \pi(p)$):
+For any $p \ge 1$, any map $\pi : [p] \to \N$ (writing $c^* := \pi(p)$), and any pair of positions $r < s$ in $[p]$ with $\pi(r) \neq \pi(s)$, define:
 \begin{align*}
-T_A(a_1, a_2) &:= \{t \in [p] \setminus \{a_1, a_2, p\} : (\pi(t) = \pi(a_2) \text{ and } t > a_2) \text{ or } (\pi(t) \neq \pi(a_2) \text{ and } t > a_1)\},\\
-U_A(a_1, a_2) &:= [p] \setminus T_A(a_1, a_2),\\
-T_1(a_1, a_2) &:= \begin{cases} \emptyset & \text{if } a_2 = p,\\ \{t \in T_A(a_1, a_2) : t > a_2\} & \text{if } a_2 < p, \end{cases}\\
-T_2(a_1, a_2) &:= \{t \in T_A(a_1, a_2) : \pi(t) \neq c^* \text{ and } t > a^\dagger\},
+T_A(r, s) &:= \{t \in [p] \setminus \{r, s, p\} : (\pi(t) = \pi(s) \text{ and } t > s) \text{ or } (\pi(t) \neq \pi(s) \text{ and } t > r)\},\\
+U_A(r, s) &:= [p] \setminus T_A(r, s),\\
+T_1(r, s) &:= \begin{cases} \emptyset & \text{if } s = p,\\ \{t \in T_A(r, s) : t > s\} & \text{if } s < p, \end{cases}\\
+T_2(r, s) &:= \{t \in T_A(r, s) : \pi(t) \neq c^* \text{ and } t > d^\dagger(r,s)\},
 \end{align*}
-where $a^\dagger := \max\{u \in U_A(a_1, a_2) : \pi(u) \neq c^*\}$. (Notice that $a_1, a_2 \in U_A(a_1, a_2)$ and $\pi(a_1) \neq \pi(a_2)$, so at least one of $a_1, a_2$ has class $\neq c^*$; thus $a^\dagger$ is always well-defined. Moreover, every $z$ with $a_2 < z < p$ lies in $T_A(a_1, a_2)$, so when $a_2 < p$ we always have $\max(U_A(a_1, a_2) \setminus \{p\}) = a_2$.)
+where $d^\dagger(r,s) := \max\{u \in U_A(r, s) : \pi(u) \neq c^*\}$. Because $r, s \in U_A(r, s)$ and $\pi(r) \neq \pi(s)$, at least one of $r, s$ satisfies $\pi \neq c^*$, so $d^\dagger(r,s)$ always exists. Moreover, every $z$ with $s < z < p$ lies in $T_A(r, s)$, so
+\begin{equation}\label{eq:adag}
+d^\dagger(r,s) = \begin{cases} r & \text{if } \pi(s) = c^*,\\ s & \text{if } \pi(s) \neq c^*, \end{cases}
+\end{equation}
+and whenever $s < p$, we have $\max(U_A(r, s) \setminus \{p\}) = s$.
 
 \begin{proposition}[All-$p$ Equivalence for $A$]\label{prop:validA}
-For every $p \ge 1$ and every map $\pi : [p] \to \N$, the sets $T_1(a_1, a_2)$ and $T_2(a_1, a_2)$ form a disjoint partition of $T_A(a_1, a_2)$ for every pair $a_1 < a_2$ with $\pi(a_1) \neq \pi(a_2)$ \emph{if and only if} $\pi \in \cF_p$.
+For every $p \ge 1$ and every map $\pi : [p] \to \N$, the indexed sets $T_1(r, s)$ and $T_2(r, s)$ are disjoint and satisfy $T_1(r, s) \cup T_2(r, s) = T_A(r, s)$ for every pair $r < s$ in $[p]$ with $\pi(r) \neq \pi(s)$ \emph{if and only if} $\pi \in \cF_p$.
 \end{proposition}
 
 \begin{proof}
-\emph{Sufficiency ($\pi \in \cF_p$).} Fix any $a_1 < a_2$ with $\pi(a_1) \neq \pi(a_2)$.
+\emph{Sufficiency ($\pi \in \cF_p$).} Fix any $r < s$ in $[p]$ with $\pi(r) \neq \pi(s)$, and write $d^\dagger := d^\dagger(r,s)$.
 \begin{itemize}
-\item \emph{Family (i) ($0^p$):} No such pair $(a_1, a_2)$ exists; the statement holds vacuously.
-\item \emph{Family (ii) ($0^k 1^{p-k}$, $1 \le k \le p-1$):} Let $C_0 = \{1,\dots,k\}$ and $C_1 = \{k+1,\dots,p\}$. Since $\pi(a_1) \neq \pi(a_2)$ and $a_1 < a_2$, we must have $a_1 \in C_0$ and $a_2 \in C_1$. For $t \in T_A$: if $t \in C_1$, then $t \in T_1$ (since $\pi(t) = \pi(a_2)$ forces $t > a_2$, and hence $a_2 < p$) and $t \notin T_2$ (since $\pi(t) = c^*$); if $t \in C_0$, then $t \le k < a_2$ so $t \notin T_1$, while every $u \in C_0$ with $a_1 < u < t$ lies in $T_A$, so $a^\dagger = a_1 < t$ and $\pi(t) \neq c^*$, giving $t \in T_2$. Thus $T_A = T_1 \sqcup T_2$.
-\item \emph{Family (iii) ($010^{p-2}$, $p \ge 3$):} Position $2$ is the unique index with $\pi \neq c^*$, so $2 \in \{a_1, a_2\}$. Hence every $t \in T_A$ satisfies $\pi(t) = c^*$, so $T_2 = \emptyset$. If $(a_1, a_2) = (1, 2)$, every $t \in T_A$ satisfies $t \ge 3 > a_2$; if $a_1 = 2$ and $a_2 \ge 3$, then $\pi(t) = c^* = \pi(a_2)$ forces $t > a_2$. In both cases $T_1 = T_A$, so $T_A = T_1 \sqcup T_2$.
-\item \emph{Family (iv) ($012^{p-2}$, $p \ge 3$):} Every $t \ge 3$ has $\pi(t) = c^*$, so $T_2 \subseteq \{2\}$ while every $t \in T_1$ has $t > a_2 \ge 2$; thus $T_1 \cap T_2 = \emptyset$. Let $t \in T_A$. If $t \ge 3$, then $\pi(t) = c^*$; whether $a_2 = 2$ or $a_2 \ge 3$ (in which case $\pi(t) = \pi(a_2)$), we obtain $t > a_2$, so $t \in T_1$. If $t = 2$, then $a_1 = 1$, $a_2 \ge 3$, $\pi(2) \neq c^*$, and every $u \in U_A$ with $\pi(u) \neq c^*$ must satisfy $u < 2$ (so $u = 1$), giving $a^\dagger = 1 < 2$ and hence $t \in T_2$. Thus $T_A = T_1 \sqcup T_2$.
+\item \emph{Family (i) ($0^p$):} No such pair $(r, s)$ exists; the statement holds vacuously.
+\item \emph{Family (ii) ($0^k 1^{p-k}$, $1 \le k \le p-1$):} Let $C_0 = \{1,\dots,k\}$ and $C_1 = \{k+1,\dots,p\}$. Since $r < s$ and $\pi(r) \neq \pi(s)$, we have $r \in C_0$ and $s \in C_1$, so $\pi(s) = c^*$ and $d^\dagger = r$ by~\eqref{eq:adag}. For $t \in T_A(r,s)$: if $t \in C_1$, then $\pi(t) = \pi(s)$ forces $t > s$ (hence $s < p$ and $t \in T_1$), while $\pi(t) = c^*$ gives $t \notin T_2$; if $t \in C_0$, then $t \le k < s$ gives $t \notin T_1$, while $\pi(t) \neq c^*$ and $t > r = d^\dagger$ give $t \in T_2$. Thus $T_A(r,s) = T_1(r,s) \sqcup T_2(r,s)$.
+\item \emph{Family (iii) ($010^{p-2}$, $p \ge 3$):} Position~$2$ is the unique index with $\pi \neq c^*$, so $2 \in \{r, s\}$. Hence every $t \in T_A(r,s)$ has $\pi(t) = c^*$, so $T_2(r,s) = \emptyset$. If $(r, s) = (1, 2)$, every $t \in T_A(r,s)$ satisfies $t \ge 3 > s$; if $r = 2$ and $s \ge 3$, then $\pi(t) = c^* = \pi(s)$ forces $t > s$. In both cases $T_1(r,s) = T_A(r,s)$, so $T_A(r,s) = T_1(r,s) \sqcup T_2(r,s)$.
+\item \emph{Family (iv) ($012^{p-2}$, $p \ge 3$):} Every $t \ge 3$ has $\pi(t) = c^*$, so $T_2(r,s) \subseteq \{2\}$, whereas every $t \in T_1(r,s)$ has $t > s \ge 2$; hence $T_1(r,s) \cap T_2(r,s) = \emptyset$. Let $t \in T_A(r,s)$. If $t \ge 3$, then $\pi(t) = c^*$; whether $s = 2$ or $s \ge 3$ (so $\pi(t) = \pi(s)$), we get $t > s$ and hence $t \in T_1(r,s)$. If $t = 2$, then $r = 1$ and $s \ge 3$, so $\pi(s) = c^*$, $d^\dagger = 1 < 2$ by~\eqref{eq:adag}, and $\pi(2) \neq c^*$, giving $t \in T_2(r,s)$. Thus $T_A(r,s) = T_1(r,s) \sqcup T_2(r,s)$.
 \end{itemize}
 
-\emph{Necessity.} Suppose $T_A(a_1, a_2) = T_1(a_1, a_2) \sqcup T_2(a_1, a_2)$ for every valid pair $(a_1, a_2)$. Let
+\emph{Necessity.} Suppose $T_A(r, s) = T_1(r, s) \sqcup T_2(r, s)$ for every pair $r < s$ with $\pi(r) \neq \pi(s)$. Set
 \[
-m := \max\bigl(\{0\} \cup \{r \in [p-1] : \pi(r) \neq c^*\}\bigr).
+m := \max\bigl(\{0\} \cup \{j \in [p-1] : \pi(j) \neq c^*\}\bigr).
 \]
-If $m = 0$, then $\pi \in \text{(i)}$. If $m = 1$, then $\pi \in \text{(ii)}$ with $k = 1$. If $m = 2$, then $p \ge 3$ and $\pi(r) = c^*$ for all $r \ge 3$; depending on whether $\pi(1) = c^*$, $\pi(1) = \pi(2)$, or $\pi(1), \pi(2), c^*$ are pairwise distinct, we obtain $\pi \in \text{(iii)}$, $\pi \in \text{(ii)}$ ($k = 2$), or $\pi \in \text{(iv)}$, respectively.
+If $m = 0$, then $\pi \in \text{(i)}$. If $m = 1$, then $\pi \in \text{(ii)}$ with $k = 1$. If $m = 2$, then $p \ge 3$ and $\pi(j) = c^*$ for all $j \ge 3$; depending on whether $\pi(1) = c^*$, $\pi(1) = \pi(2)$, or $\pi(1), \pi(2), c^*$ are pairwise distinct, we obtain $\pi \in \text{(iii)}$, $\pi \in \text{(ii)}$ ($k = 2$), or $\pi \in \text{(iv)}$.
 
-Now assume $m \ge 3$ (hence $p \ge 4$ and $\pi(m) \neq c^*$, while $\pi(r) = c^*$ for all $r > m$).
-\emph{Claim: $\{1, \dots, m-1\}$ is monochromatic under $\pi$.} Suppose to the contrary that there exist $a_1 < a_2 < m$ with $\pi(a_1) \neq \pi(a_2)$. Then $m$ satisfies $a_2 < m < p$, so $m \in T_A(a_1, a_2)$ and $m \in T_1(a_1, a_2)$. Moreover, every $u \in U_A(a_1, a_2)$ with $\pi(u) \neq c^*$ satisfies $u \le m$ (by maximality of $m$), $u \neq m$ (since $m \in T_A$), and $u \le a_2$ (since every $z \in (a_2, p)$ lies in $T_A$). Thus $a^\dagger \le a_2 < m$, and since $\pi(m) \neq c^*$ we also have $m \in T_2(a_1, a_2)$. Hence $m \in T_1(a_1, a_2) \cap T_2(a_1, a_2)$, a contradiction.
+Assume now that $m \ge 3$ (so $p \ge 4$, $\pi(m) \neq c^*$, and $\pi(j) = c^*$ for all $j > m$). We first claim that $\{1, \dots, m-1\}$ is monochromatic under $\pi$. Suppose to the contrary that there exist $r < s < m$ with $\pi(r) \neq \pi(s)$. Since $s < m < p$, we have $m \in T_A(r,s)$ and $m \in T_1(r,s)$. By~\eqref{eq:adag}, $d^\dagger(r,s) \le s < m$, and since $\pi(m) \neq c^*$, we also have $m \in T_2(r,s)$. Thus $m \in T_1(r,s) \cap T_2(r,s)$, a contradiction.
 
-Thus $\pi(r) = \pi(1)$ for all $1 \le r \le m-1$. If $\pi(m) = \pi(1)$, then $\pi(1) = \pi(m) \neq c^*$ and $\pi \in \text{(ii)}$ with $k = m$. Otherwise $\pi(m) \neq \pi(1)$. Consider the valid pair $(a_1, a_2) = (1, m)$. Since $m \ge 3$, element $2$ satisfies $1 < 2 < m < p$ and $\pi(2) = \pi(1)$, so $2 \in T_A(1, m)$. However, $2 < m = a_2$ implies $2 \notin T_1(1, m)$, and since $m \in U_A(1, m)$ with $\pi(m) \neq c^*$, we have $a^\dagger \ge m > 2$, so $2 \notin T_2(1, m)$. Thus $2 \in T_A(1, m) \setminus (T_1(1, m) \cup T_2(1, m))$, a contradiction. Therefore $\pi \in \cF_p$.
+Therefore $\pi(j) = \pi(1)$ for all $1 \le j \le m-1$. If $\pi(m) = \pi(1)$, then $\pi(1) \neq c^*$ and $\pi \in \text{(ii)}$ with $k = m$. Otherwise $\pi(m) \neq \pi(1)$. Consider the valid pair $(r, s) = (1, m)$. Because $m \ge 3$, element $2$ satisfies $1 < 2 < m < p$ and $\pi(2) = \pi(1)$, so $2 \in T_A(1, m)$. However, $2 < m = s$ implies $2 \notin T_1(1, m)$, and since $\pi(m) \neq c^*$,~\eqref{eq:adag} gives $d^\dagger(1,m) = m > 2$, so $2 \notin T_2(1, m)$. Thus $2 \in T_A(1, m) \setminus (T_1(1, m) \cup T_2(1, m))$, a contradiction. Hence $\pi \in \cF_p$.
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:main}, \ref{thm:formula}, and~\ref{thm:sharp}}
 
 \subsection{Interval Structure of Bases of \texorpdfstring{$\cN(A,G)$}{N(A,G)}}
 
-Fix $n \ge 3$, $A = (a_1 < \dots < a_p)$, and $G = G(q,m)$ with $q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$). Scanning $E$ in decreasing order $P_{n-1}, \dots, P_2, Q_n, \dots, Q_2, A$, the greedy algorithm selects $p_{n-1}^*, \dots, p_2^*$ (forming a path on $\{2,\dots,n\}$), then $p_n^* = r_n^*$ (joining $1$ to $n$ and completing a spanning tree), skips all remaining edges in $Q$, and finally selects $a^* = a_p$. Hence
+Fix $n \ge 3$, $A = (a_1 < \dots < a_p)$ with arbitrary $\pi$, and $G = G(q,m)$ with $q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$). Scanning $E$ in decreasing order $P_{n-1}, \dots, P_2, Q_n, \dots, Q_2, A$, the greedy algorithm selects $p_{n-1}^*, \dots, p_2^*$ (forming a path on $\{2,\dots,n\}$), then $p_n^* = r_n^*$ (joining $1$ to $n$ and completing a spanning tree), skips all remaining edges in $Q$, and finally selects $a^* = a_p$. Hence
 \[
 K_0 = \{a^*, p_2^*, \dots, p_{n-1}^*, p_n^*\}, \qquad B_0 = E \setminus K_0.
 \]
 
-Now fix any basis $B = S^T_A$ of $M$ with complement $K = E \setminus B \in \cB(\cN)$ and $U := E \setminus T \supseteq K_0$. Define the \emph{gap set} of $K$ to be
+Now fix any basis $B = S^T_I$ of $M$ with complement $K = E \setminus B \in \cB(\cN)$ and $U := E \setminus T \supseteq K_0$. Define the \emph{gap set} of $K$ to be
 \[
 \Gamma(K) := \{i \in \{2,\dots,n\} : K \cap P_i = \emptyset\}.
 \]
-List $\Gamma(K)$ in increasing order as $i_1 < i_2 < \dots < i_s$ ($s \ge 0$). These gaps partition $\{2,\dots,n\}$ into consecutive intervals:
-\[
-I_1 = [2, i_1], \quad I_2 = [i_1 + 1, i_2], \quad \dots, \quad I_s = [i_{s-1} + 1, i_s],
-\]
-together with a trailing interval $I_{s+1} = [i_s + 1, n]$ when $s = 0$ or $i_s < n$. For each interval $I_\ell$, write $Q_{I_\ell} := \bigsqcup_{j \in I_\ell} Q_j$.
+List $\Gamma(K)$ in increasing order as $i_1 < i_2 < \dots < i_s$ ($s \ge 0$), and adopt the convention $i_0 := 1$. These gaps partition $\{2,\dots,n\}$ into consecutive intervals:
+\begin{itemize}
+\item if $s = 0$, the single interval $I_1 := [2, n]$;
+\item if $s \ge 1$, the intervals $I_\ell := [i_{\ell-1} + 1, i_\ell]$ for $1 \le \ell \le s$, together with a trailing interval $I_{s+1} := [i_s + 1, n]$ when $i_s < n$.
+\end{itemize}
+For each interval $I_\ell$, write $Q_{I_\ell} := \bigsqcup_{j \in I_\ell} Q_j$.
 
 \begin{lemma}[Interval Decomposition of $K$, $S$, $T$, and $U$]\label{lem:intervals}
 For every basis $K \in \cB(\cN)$, the following hold:
 \begin{enumerate}
 \item For every $i \in \{2,\dots,n\} \setminus \Gamma(K)$, the set $K \cap P_i$ is a singleton $\{w_i\}$. We have $p_i^* \in S \iff w_i < p_i^*$, and
 \[
-T \cap P_i = \{t \in P_i \setminus \{p_i^*\} : t > w_i\}, \qquad U \cap (P_i \setminus \{p_i^*\}) = \{t \in P_i : t \le w_i\},
+T \cap P_i = \{t \in P_i \setminus \{p_i^*\} : t > w_i\}, \qquad U \cap (P_i \setminus \{p_i^*\}) = \{t \in P_i \setminus \{p_i^*\} : t \le w_i\},
 \]
-so $\max(U \cap (P_i \setminus \{p_i^*\})) = w_i$ whenever $p_i^* \in S$.
+so $\max(U \cap (P_i \setminus \{p_i^*\})) = w_i$ whenever $p_i^* \in S$ (i.e., $w_i < p_i^*$).
 \item For every $i \in \Gamma(K)$, we have $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ (equivalently $T \cap P_i = P_i \setminus \{p_i^*\}$), and $p_i^* \in S$.
 \item If $K$ is of Type~2, then $s \ge 1$ and $K \cap Q_{I_1} = \emptyset$. Moreover, $T \cap Q_{I_1} = Q_{I_1} \setminus \{p_n^*\}$ and $U \cap (Q_{I_1} \setminus \{p_n^*\}) = \emptyset$.
-\item For every interval $I_\ell$ other than $(I_1 \text{ when } K \text{ is Type~2})$, the set $K \cap Q_{I_\ell}$ is a singleton $\{u_\ell\}$ (with $u_{s+1} = w_n \in Q_n$ when $i_s < n$ or $s = 0$, and $u_s \notin Q_n$ when $i_s = n$). Moreover,
+\item For every interval $I_\ell$ other than $(I_1 \text{ when } K \text{ is Type~2})$, the set $K \cap Q_{I_\ell}$ is a singleton $\{u_\ell\}$ (with $u_1 = w_n \in Q_n$ when $s = 0$, $u_{s+1} = w_n \in Q_n$ when $s \ge 1$ and $i_s < n$, and $u_s \notin Q_n$ when $s \ge 1$ and $i_s = n$). Moreover,
 \[
-T \cap Q_{I_\ell} = \{t \in Q_{I_\ell} \setminus \{p_n^*\} : t > u_\ell\}, \qquad U \cap (Q_{I_\ell} \setminus \{p_n^*\}) = \{t \in Q_{I_\ell} : t \le u_\ell\}.
+T \cap Q_{I_\ell} = \{t \in Q_{I_\ell} \setminus \{p_n^*\} : t > u_\ell\}, \qquad U \cap (Q_{I_\ell} \setminus \{p_n^*\}) = \{t \in Q_{I_\ell} \setminus \{p_n^*\} : t \le u_\ell\}.
 \]
 In particular, for every $1 \le \ell \le s$ (except $\ell = 1$ in Type~2), we have $\max(U \cap (Q_{\le i_\ell} \setminus \{p_{i_\ell}^*\})) = u_\ell$.
-\item For the block $A$: $a^* \in S \iff a^* \notin K$. If $K$ is Type~1 with $K \cap A = \{a\}$, then $T \cap A = \{t \in A \setminus \{a^*\} : t > a\}$ and (when $a < a^*$) $\max(U \cap (A \setminus \{a^*\})) = a$. If $K$ is Type~2 with $K \cap A = \{a_1, a_2\}$ ($a_1 < a_2$, $\pi(a_1) \neq \pi(a_2)$), then $T \cap A = T_A(a_1, a_2)$ and $U \cap A = U_A(a_1, a_2)$.
+\item For the block $A$: $a^* \in S \iff a^* \notin K$. If $K$ is Type~1 with $K \cap A = \{a_r\}$, then $T \cap A = \{t \in A \setminus \{a^*\} : t > a_r\}$ and (when $r < p$) $\max(U \cap (A \setminus \{a^*\})) = a_r$. If $K$ is Type~2 with $K \cap A = \{a_r, a_s\}$ ($r < s$, $\pi(r) \neq \pi(s)$), then $T \cap A = \{a_t : t \in T_A(r, s)\}$ and $U \cap A = \{a_t : t \in U_A(r, s)\}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(1) Since $P_i$ is a parallel class and $K$ is acyclic, $|K \cap P_i| \le 1$; as $i \notin \Gamma(K)$, $K \cap P_i = \{w_i\}$. For any $t \in P_i \setminus \{w_i\}$, its fundamental circuit in $K$ is $C_{\cN}(K; t) = \{t, w_i\}$, so $t \in \EP_{\cN}(K) \iff t > w_i$. Since $w_i \le p_i^*$, this gives $p_i^* \in S \iff w_i < p_i^*$ and the stated formulas for $T \cap P_i$ and $U \cap (P_i \setminus \{p_i^*\})$.
+(1) Since $P_i$ is a parallel class and $K$ is acyclic, $|K \cap P_i| \le 1$; as $i \notin \Gamma(K)$, $K \cap P_i = \{w_i\}$. For any $t \in P_i \setminus \{w_i\}$, its fundamental circuit in $K$ is $C_{\cN}(K; t) = \{t, w_i\}$, so $t \in \EP_{\cN}(K) \iff t > w_i$. Since $w_i \le p_i^*$, this gives $p_i^* \in S \iff w_i < p_i^*$. Intersecting with $B_0 = E \setminus K_0$ (which removes $p_i^*$ from $P_i$) yields the stated identities for $T \cap P_i$ and $U \cap (P_i \setminus \{p_i^*\})$. When $w_i < p_i^*$, we have $w_i \in P_i \setminus \{p_i^*\}$, so $\max(U \cap (P_i \setminus \{p_i^*\})) = w_i$.
 
-(2) Let $i \in \Gamma(K)$ and $t \in P_i$. Since $K \cap P_i = \emptyset$, we have $t \notin K$. If $i < n$, then $t$ joins vertex $i$ to vertex $i+1$. Whether $i$ and $i+1$ lie in the same component of $K \cap E(G)$ (so $C_{\cN}(K; t)$ contains a path in $K \cap E(G)$ traversing an edge of $Q$, since $K \cap P_i = \emptyset$) or in distinct components (Type~2, so $C_{\cN}(K; t)$ contains $K \cap A$), the circuit $C_{\cN}(K; t)$ contains an element of $A \cup Q$, which is strictly smaller than every element of $P$. Hence $t \in \EP_{\cN}(K)$. If $i = n$, then $t \in Q_n$ joins $1$ to $n$. If $K$ is Type~2 separating $1$ from $n$, then $C_{\cN}(K; t)$ contains $K \cap A < t$. Otherwise $K \cap E(G)$ contains a path from $1$ to $n$; since $K \cap Q_n = \emptyset$, its first edge leaving $1$ lies in $Q_j$ for some $j < n$, hence is strictly smaller than $t$. In all cases $t \in \EP_{\cN}(K)$, proving both $p_i^* \in S$ and $T \cap P_i = P_i \setminus \{p_i^*\}$.
+(2) Let $i \in \Gamma(K)$ and $t \in P_i$. Since $K \cap P_i = \emptyset$, we have $t \notin K$. If $i < n$, then $t$ joins $i$ to $i+1$. Whether $i$ and $i+1$ lie in the same component of $K \cap E(G)$ (so $C_{\cN}(K; t)$ traverses a path in $K \cap E(G)$ that must contain an edge of $Q$, since $K \cap P_i = \emptyset$) or in distinct components (Type~2, so $C_{\cN}(K; t)$ contains $K \cap A$), the circuit $C_{\cN}(K; t)$ contains an element of $A \cup Q$, which is strictly smaller than every element of $P$. Hence $t \in \EP_{\cN}(K)$. If $i = n$, then $t \in Q_n$ joins $1$ to $n$. If $K$ is Type~2 separating $1$ from $n$, then $C_{\cN}(K; t)$ contains $K \cap A < t$. Otherwise $K \cap E(G)$ contains a path from $1$ to $n$; since $K \cap Q_n = \emptyset$, its first edge leaving $1$ lies in $Q_j$ for some $j < n$, hence is strictly smaller than $t$. In all cases $t \in \EP_{\cN}(K)$, giving $p_i^* \in S$ and $T \cap P_i = P_i \setminus \{p_i^*\}$.
 
-(3) and (4) Within each interval $I_\ell$, every internal path class $P_k$ ($k \in I_\ell \setminus \{\max I_\ell\}$) contributes its unique edge $w_k \in K$, connecting all vertices of $I_\ell$ into a path. By acyclicity of $K$, $|K \cap Q_{I_\ell}| \le 1$. By Lemma~\ref{lem:bases}, the edges of $K \cap E(G)$ connect every vertex of $[n]$ to $1$ (Type~1), or partition $[n]$ into two components with $1$ and $2 \in I_1$ in distinct components (Type~2). Because no edge of $K \cap P$ links distinct intervals $I_\ell \neq I_{\ell'}$:
+(3) and (4) Within each interval $I_\ell$, every internal path class $P_k$ ($k \in I_\ell \setminus \{\max I_\ell\}$) contributes its unique edge $w_k \in K$, connecting all vertices of $I_\ell$ into a path. By acyclicity of $K$, $|K \cap Q_{I_\ell}| \le 1$. By Lemma~\ref{lem:bases}, the edges of $K \cap E(G)$ connect every vertex of $[n]$ to $1$ (Type~1), or partition $[n]$ into two components with $1$ and $2 \in I_1$ in distinct components (Type~2). Because no edge of $K \cap P$ links distinct intervals:
 \begin{itemize}
-\item If $K$ is Type~2, no edge of $K$ can join $1$ to $I_1$ (so $K \cap Q_{I_1} = \emptyset$, and in particular $s \ge 1$ because $I_1 \neq [2,n]$ when $w_n \in K$, and if $s = 0$ then $w_n, w_2, \dots, w_{n-1}$ connect $1$ to $2$). Every $t \in Q_{I_1}$ bridges the two components of $K$, so $C_{\cN}(K; t)$ contains $K \cap A < t$; thus $t \in \EP_{\cN}(K)$, giving $T \cap Q_{I_1} = Q_{I_1} \setminus \{p_n^*\}$ and $U \cap (Q_{I_1} \setminus \{p_n^*\}) = \emptyset$.
-\item For every other interval $I_\ell$, $I_\ell$ must attach to vertex~$1$ via a unique edge $u_\ell \in K \cap Q_{I_\ell}$ (since in Type~2, $I_\ell$ cannot attach to $I_1$ and there are only two components). For any $t \in Q_{I_\ell} \setminus \{u_\ell\}$, the fundamental cycle $C_{\cN}(K; t)$ consists of $t$, $u_\ell$, and path edges in $P$ (all strictly greater than $t$). Hence $t \in \EP_{\cN}(K) \iff t > u_\ell$. This yields the stated formulas for $T \cap Q_{I_\ell}$ and $U \cap (Q_{I_\ell} \setminus \{p_n^*\})$. Finally, for $1 \le \ell \le s$ (not $\ell = 1$ in Type~2), we have $u_\ell \in U \cap (Q_{I_\ell} \setminus \{p_{i_\ell}^*\})$ (when $i_\ell = n$, $K \cap Q_n = \emptyset$ ensures $u_s \neq p_n^*$; when $i_\ell < n$, $p_{i_\ell}^* \in P_{i_\ell}$ is disjoint from $Q$), and $u_\ell$ is strictly greater than all elements of $Q_{I_1 \cup \dots \cup I_{\ell-1}}$ and all elements of $Q_{I_\ell}$ greater than $u_\ell$ lie in $T$; hence $\max(U \cap (Q_{\le i_\ell} \setminus \{p_{i_\ell}^*\})) = u_\ell$.
+\item If $K$ is Type~2, no edge of $K$ can join $1$ to $I_1$, so $K \cap Q_{I_1} = \emptyset$. In particular $s \ge 1$ (if $s = 0$, then $w_n, w_2, \dots, w_{n-1}$ connect $1$ to $2$). Every $t \in Q_{I_1}$ bridges the two components of $K$, so $C_{\cN}(K; t)$ contains $K \cap A < t$; thus $t \in \EP_{\cN}(K)$, giving $T \cap Q_{I_1} = Q_{I_1} \setminus \{p_n^*\}$ and $U \cap (Q_{I_1} \setminus \{p_n^*\}) = \emptyset$.
+\item For every other interval $I_\ell$, $I_\ell$ must attach to vertex~$1$ via a unique edge $u_\ell \in K \cap Q_{I_\ell}$ (in Type~2, $I_\ell$ cannot attach to $I_1$ since there are only two components). For any $t \in Q_{I_\ell} \setminus \{u_\ell\}$, the fundamental cycle $C_{\cN}(K; t)$ consists of $t$, $u_\ell$, and path edges in $P$ (all strictly greater than $t$). Hence $t \in \EP_{\cN}(K) \iff t > u_\ell$. Removing $p_n^*$ yields the stated equalities for $T \cap Q_{I_\ell}$ and $U \cap (Q_{I_\ell} \setminus \{p_n^*\})$. Finally, for $1 \le \ell \le s$ (except $\ell = 1$ in Type~2), we have $u_\ell \in U \cap (Q_{I_\ell} \setminus \{p_{i_\ell}^*\}))$ (when $i_\ell = n$, $K \cap Q_n = \emptyset$ ensures $u_s \neq p_n^*$; when $i_\ell < n$, $p_{i_\ell}^* \in P_{i_\ell}$ is disjoint from $Q$), every element of $Q_{I_1 \cup \dots \cup I_{\ell-1}}$ is strictly smaller than $u_\ell$, and every element of $Q_{I_\ell} \setminus \{p_n^*\}$ greater than $u_\ell$ lies in $T$; hence $\max(U \cap (Q_{\le i_\ell} \setminus \{p_{i_\ell}^*\})) = u_\ell$.
 \end{itemize}
 
-(5) If $K$ is Type~1 with $K \cap A = \{a\}$, then for any $t \in A \setminus \{a\}$, $C_{\cN}(K; t)$ consists of $t, a$ (if $t \parallel a$) or $t, a$ together with edges of $E(G)$ (if $t \not\parallel a$); since $A < E(G)$, in both cases $t \in \EP_{\cN}(K) \iff t > a$. This gives $a^* \in S \iff a < a^*$ and the stated formulas for $T \cap A$ and $U \cap (A \setminus \{a^*\})$.
+(5) If $K$ is Type~1 with $K \cap A = \{a_r\}$, then for any $t \in A \setminus \{a_r\}$, $C_{\cN}(K; t)$ consists of $t, a_r$ (if $t \parallel a_r$) or $t, a_r$ together with edges of $E(G)$ (if $t \not\parallel a_r$); since $A < E(G)$, in both cases $t \in \EP_{\cN}(K) \iff t > a_r$. This gives $a^* \in S \iff r < p$ and the stated formulas for $T \cap A$ and $U \cap (A \setminus \{a^*\})$.
 
-If $K$ is Type~2 with $K \cap A = \{a_1, a_2\}$ ($a_1 < a_2$, $\pi(a_1) \neq \pi(a_2)$), then for any $t \in A \setminus \{a_1, a_2\}$: if $t \parallel a_1$ then $C_{\cN}(K; t) = \{t, a_1\}$; if $t \parallel a_2$ then $C_{\cN}(K; t) = \{t, a_2\}$; if $t \not\parallel a_1$ and $t \not\parallel a_2$ then $\{t, a_1, a_2\}$ is a minimal circuit in $\spanv(e_1, e_2)$ (since $a_1, a_2$ span $\spanv(e_1, e_2)$ and both coefficients of $t$ are nonzero), so $C_{\cN}(K; t) = \{t, a_1, a_2\}$. Thus $t \in \EP_{\cN}(K)$ if and only if either ($\pi(t) = \pi(a_2)$ and $t > a_2$) or ($\pi(t) \neq \pi(a_2)$ and $t > a_1$). In particular, $a^* \in S \iff a_2 < a^*$ (i.e., $a^* \notin K$), $T \cap A = T_A(a_1, a_2)$, and $U \cap A = U_A(a_1, a_2)$.
+If $K$ is Type~2 with $K \cap A = \{a_r, a_s\}$ ($r < s$, $\pi(r) \neq \pi(s)$), then for any $a_t \in A \setminus \{a_r, a_s\}$: if $\pi(t) = \pi(r)$ then $C_{\cN}(K; a_t) = \{a_t, a_r\}$; if $\pi(t) = \pi(s)$ then $C_{\cN}(K; a_t) = \{a_t, a_s\}$; if $\pi(t) \notin \{\pi(r), \pi(s)\}$ then $\{a_t, a_r, a_s\}$ is a minimal circuit in $\spanv(e_1, e_2)$ (since $a_r, a_s$ span $\spanv(e_1, e_2)$ and both coefficients of $a_t$ are nonzero), so $C_{\cN}(K; a_t) = \{a_t, a_r, a_s\}$. Thus $a_t \in \EP_{\cN}(K)$ iff ($\pi(t) = \pi(s)$ and $t > s$) or ($\pi(t) \neq \pi(s)$ and $t > r$). In particular, $a^* \in S \iff s < p$ (i.e., $a^* \notin K$), $T \cap A = \{a_t : t \in T_A(r, s)\}$, and $U \cap A = \{a_t : t \in U_A(r, s)\}$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:formula} and Theorem~\ref{thm:main}}
+\subsection{Proofs of Theorem~\ref{thm:formula} and Theorem~\ref{thm:main}}
 
 \begin{proof}[Proof of Theorems~\ref{thm:formula} and~\ref{thm:main}]
-Fix any basis $B = S^T_A$ of $M$ with $K = E \setminus B \in \cB(\cN)$ and $U = E \setminus T \supseteq K_0$, and fix any $f \in S$. We compute $K_f = \maxB_{\cN}(U \setminus \{f\})$ by running the reverse-greedy algorithm on $U \setminus \{f\}$ (scanning from largest element to smallest) and verify the exact formula for $T(B; f) = \EP_{\cN}(K_f) \setminus K_0$ via~\eqref{eq:Tf-dual}.
+Fix any basis $B = S^T_I$ of $M$ with $K = E \setminus B \in \cB(\cN)$ and $U = E \setminus T \supseteq K_0$, and fix any $f \in S$. We first compute $K_f = \maxB_{\cN}(U \setminus \{f\})$ (for \emph{arbitrary} $\pi$) by running the reverse-greedy algorithm on $U \setminus \{f\}$ and verify $T(B; f) = \EP_{\cN}(K_f) \setminus K_0$ via~\eqref{eq:Tf-dual}.
 
-\textbf{Case 1: $f = a^*$.} Since $K_0 \subseteq U$, the entire spanning tree $K_0 \setminus \{a^*\} = \{p_2^*, \dots, p_{n-1}^*, p_n^*\}$ lies in $U \setminus \{a^*\}$. Thus reverse-greedy selects all of $K_0 \setminus \{a^*\}$, skips all remaining edges of $E(G)$, and then picks $\hat{a} := \max(U \cap (A \setminus \{a^*\}))$ (which exists because $K \cap A \subseteq U \cap (A \setminus \{a^*\})$ is nonempty). Hence $K_{a^*} = \{\hat{a}\} \cup (K_0 \setminus \{a^*\})$ (a Type~1 basis). By Lemma~\ref{lem:intervals}(1), (4), (5) applied to $K_{a^*}$, no element of $E(G) \setminus K_0$ is externally passive, and
+\textbf{Case 1: $f = a^*$.} Since $K_0 \subseteq U$, the entire spanning tree $K_0 \setminus \{a^*\} = \{p_2^*, \dots, p_{n-1}^*, p_n^*\}$ lies in $U \setminus \{a^*\}$. Thus reverse-greedy selects all of $K_0 \setminus \{a^*\}$, skips all remaining edges of $E(G)$, and then picks $\hat{a} := \max(U \cap (A \setminus \{a^*\}))$ (which exists because $K \cap A \subseteq U \cap (A \setminus \{a^*\})$ is nonempty). Hence $K_{a^*} = \{\hat{a}\} \cup (K_0 \setminus \{a^*\})$ (Type~1). By Lemma~\ref{lem:intervals}(1), (4), (5) applied to $K_{a^*}$, no element of $E(G) \setminus K_0$ is externally passive, and
 \[
 T(B; a^*) = \EP_{\cN}(K_{a^*}) \setminus K_0 = \{t \in A \setminus \{a^*\} : t > \hat{a}\} = \{t \in T \cap A : t > \hat{a}\},
 \]
-where the last equality holds because every $t \in A \setminus \{a^*\}$ with $t > \hat{a}$ must lie in $T$ by definition of $\hat{a}$.
+since every $t \in A \setminus \{a^*\}$ with $t > \hat{a}$ lies in $T$ by maximality of $\hat{a}$.
 
 \textbf{Case 2: $f = p_i^*$ ($2 \le i \le n$) with $U \cap (P_i \setminus \{p_i^*\}) \neq \emptyset$.} Let $p_i' := \max(U \cap (P_i \setminus \{p_i^*\}))$. Reverse-greedy selects $p_k^*$ for all $k \in \{2,\dots,n\} \setminus \{i\}$, selects $p_i'$ in parallel class $P_i$ (forming a spanning tree), skips all remaining edges of $E(G)$, and selects $a^*$. Hence $K_{p_i^*} = (K_0 \setminus \{p_i^*\}) \cup \{p_i'\}$ (Type~1). By Lemma~\ref{lem:intervals} applied to $K_{p_i^*}$,
 \[
 T(B; p_i^*) = \EP_{\cN}(K_{p_i^*}) \setminus K_0 = \{t \in P_i \setminus \{p_i^*\} : t > p_i'\} = \{t \in T \cap P_i : t > p_i'\}.
 \]
 
-\textbf{Case 3: $f = p_i^*$ ($2 \le i \le n$) with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) \neq \emptyset$.} Let $q_i^* := \max(U \cap (Q_{\le i} \setminus \{p_i^*\}))$. Notice that removing $P_i$ from the path $P_2,\dots,P_{n-1}$ (if $i < n$) splits $\{2,\dots,n\}$ into $L_i := [2,i]$ and $R_i := [i+1,n]$, while $p_n^* = r_n^*$ connects $1$ to $R_i$; if $i = n$, removing $Q_n$ leaves $L_n = [2,n]$ connected and vertex $1$ isolated. Reverse-greedy selects $p_k^*$ for all $k \in \{2,\dots,n\} \setminus \{i\}$, skips $P_i$ (empty in $U \setminus \{p_i^*\}$), skips all edges of $Q_{>i}$ (if $i < n$, each connects $1$ to $R_i$ and creates a cycle with $r_n^*$ and $p_k^*$ for $k > i$), selects $q_i^*$ (which bridges $\{1\} \cup R_i$ to $L_i$, completing a spanning tree), skips all smaller edges of $Q_{\le i}$, and finally selects $a^*$. Hence $K_{p_i^*} = (K_0 \setminus \{p_i^*\}) \cup \{q_i^*\}$ (Type~1, single gap at $i$). By Lemma~\ref{lem:intervals} applied to $K_{p_i^*}$,
+\textbf{Case 3: $f = p_i^*$ ($2 \le i \le n$) with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) \neq \emptyset$.} Let $q_i^* := \max(U \cap (Q_{\le i} \setminus \{p_i^*\}))$. Removing $P_i$ splits $\{2,\dots,n\}$ into $L_i := [2,i]$ and $R_i := [i+1,n]$ when $i < n$ (with $p_n^* = r_n^*$ connecting $1$ to $R_i$), or leaves $L_n = [2,n]$ connected and $1$ isolated when $i = n$. Reverse-greedy selects $p_k^*$ for all $k \in \{2,\dots,n\} \setminus \{i\}$, skips $P_i$ (empty in $U \setminus \{p_i^*\}$), skips all remaining edges of $Q_{> i}$ (when $i < n$, each connects $1$ to $R_i$ and creates a cycle with $p_n^*$ and $p_k^*$ for $k > i$), selects $q_i^*$ (bridging $\{1\} \cup R_i$ to $L_i$ to complete a spanning tree), skips all smaller edges of $Q_{\le i}$, and selects $a^*$. Hence $K_{p_i^*} = (K_0 \setminus \{p_i^*\}) \cup \{q_i^*\}$ (Type~1, single gap at $i$). By Lemma~\ref{lem:intervals} applied to $K_{p_i^*}$,
 \begin{align*}
 T(B; p_i^*) &= \EP_{\cN}(K_{p_i^*}) \setminus K_0\\
 &= \bigl(P_i \setminus (Q_n \cup \{p_i^*\})\bigr) \;\sqcup\; \{t \in Q_{\le i} \setminus \{p_i^*\} : t > q_i^*\}\\
 &= \bigl(T \cap (P_i \setminus Q_n)\bigr) \;\sqcup\; \{t \in T \cap Q_{\le i} : t > q_i^*\},
 \end{align*}
-using $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and the maximality of $q_i^*$ in $U \cap (Q_{\le i} \setminus \{p_i^*\})$.
+using $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and maximality of $q_i^*$ in $U \cap (Q_{\le i} \setminus \{p_i^*\})$.
 
-\textbf{Case 4: $f = p_i^*$ ($2 \le i \le n$) with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) = \emptyset$.} By Lemma~\ref{lem:intervals}(1) through~(4), this occurs if and only if $K$ is Type~2 and $i = i_1 = \min \Gamma(K)$. In particular, $K \cap A \subseteq U \cap A$ contains two non-parallel vectors, so $U \cap (A \setminus P^*) \neq \emptyset$ and $a^\dagger := \max(U \cap (A \setminus P^*))$ exists with $a^\dagger < a^*$. In $U \setminus \{p_{i_1}^*\}$, reverse-greedy selects $p_k^*$ for all $k \in \{2,\dots,n\} \setminus \{i_1\}$, skips $P_{i_1}$ and $Q_{> i_1}$ (already spanned by $r_n^*$ and $p_k^*$, $k > i_1$, when $i_1 < n$), finds no edges in $Q_{\le i_1}$, selects $a^*$, skips all elements of $P^* \setminus \{a^*\}$ (parallel to $a^*$), and selects $a^\dagger$. This produces the Type~2 basis $K_{p_{i_1}^*} = \{a^\dagger, a^*\} \cup (K_0 \setminus \{a^*, p_{i_1}^*\})$ (separating $L_{i_1} \ni 2$ from $(\{1\} \cup R_{i_1}) \ni 1$, where $R_n := \emptyset$). By Lemma~\ref{lem:intervals}(2), (3), (5) applied to $K_{p_{i_1}^*}$,
+\textbf{Case 4: $f = p_i^*$ ($2 \le i \le n$) with $U \cap (P_i \setminus \{p_i^*\}) = \emptyset$ and $U \cap (Q_{\le i} \setminus \{p_i^*\}) = \emptyset$.} By Lemma~\ref{lem:intervals}(1) through~(4), this occurs iff $K$ is Type~2 and $i = i_1 = \min \Gamma(K)$. Since $K \cap A \subseteq U \cap A$ contains two non-parallel vectors, $U \cap (A \setminus P^*_A) \neq \emptyset$, so $a^\dagger := \max(U \cap (A \setminus P^*_A))$ exists with $a^\dagger < a^*$. In $U \setminus \{p_{i_1}^*\}$, reverse-greedy selects $p_k^*$ for all $k \in \{2,\dots,n\} \setminus \{i_1\}$, skips $P_{i_1}$ and all remaining edges of $Q_{> i_1}$ (when $i_1 < n$, already spanned by $p_n^*$ and $p_k^*$ for $k > i_1$), finds no edges in $Q_{\le i_1}$, selects $a^*$, skips all elements of $P^*_A \setminus \{a^*\}$, and selects $a^\dagger$. This yields the Type~2 basis $K_{p_{i_1}^*} = \{a^\dagger, a^*\} \cup (K_0 \setminus \{a^*, p_{i_1}^*\})$ (separating $L_{i_1} \ni 2$ from $(\{1\} \cup R_{i_1}) \ni 1$, with $R_n := \emptyset$). By Lemma~\ref{lem:intervals}(2), (3), (5) applied to $K_{p_{i_1}^*}$,
 \begin{align*}
 T(B; p_{i_1}^*) &= \EP_{\cN}(K_{p_{i_1}^*}) \setminus K_0\\
-&= \{t \in A \setminus P^* : t > a^\dagger\} \;\sqcup\; \bigl(Q_{\le i_1} \setminus \{p_{i_1}^*\}\bigr) \;\sqcup\; \bigl(P_{i_1} \setminus (Q_n \cup \{p_{i_1}^*\})\bigr)\\
-&= \{t \in T \cap (A \setminus P^*) : t > a^\dagger\} \;\sqcup\; (T \cap Q_{\le i_1}) \;\sqcup\; \bigl(T \cap (P_{i_1} \setminus Q_n)\bigr).
+&= \{t \in A \setminus P^*_A : t > a^\dagger\} \;\sqcup\; \bigl(Q_{\le i_1} \setminus \{p_{i_1}^*\}\bigr) \;\sqcup\; \bigl(P_{i_1} \setminus (Q_n \cup \{p_{i_1}^*\})\bigr)\\
+&= \{t \in T \cap (A \setminus P^*_A) : t > a^\dagger\} \;\sqcup\; (T \cap Q_{\le i_1}) \;\sqcup\; \bigl(T \cap (P_{i_1} \setminus Q_n)\bigr).
 \end{align*}
-Note that in all four cases, the formula explicitly proves $T(B; f) \subseteq T(B)$. This establishes Theorem~\ref{thm:formula}.
+In all four cases we also directly see $T(B; f) \subseteq T(B)$. This establishes the four-case formulas of Theorem~\ref{thm:formula} for arbitrary $\pi$.
 
 \medskip
-\noindent\emph{Proof of partition (Theorem~\ref{thm:main}).} We verify that $T(B) = \bigsqcup_{f \in S} T(B; f)$ componentwise on $P$, $Q$, and $A$:
+\noindent\emph{Proof of partition (Theorems~\ref{thm:formula} and~\ref{thm:main}).} Assume now that $\pi \in \cF_p$. We verify that $\{T(B; f) : f \in S\}$ partitions $T(B)$ on each component $P$, $Q$, and $A$:
 \begin{itemize}
-\item \textbf{Component $P \setminus Q_n$:} Fix $i \in \{2,\dots,n-1\}$. By Cases~1 through~4, $T(B; f) \cap P_i$ is empty for all $f \neq p_i^*$. If $i \notin \Gamma(K)$ and $w_i = p_i^*$, then $p_i^* \notin S$ and $T \cap P_i = \emptyset$. If $i \notin \Gamma(K)$ and $w_i < p_i^*$, then $p_i^* \in S$ falls in Case~2 with $p_i' = w_i$, so $T(B; p_i^*) \cap P_i = \{t \in T \cap P_i : t > w_i\} = T \cap P_i$ by Lemma~\ref{lem:intervals}(1). If $i \in \Gamma(K)$, then $p_i^* \in S$ falls in Case~3 or~4, and $T(B; p_i^*) \cap P_i = T \cap P_i$ by Lemma~\ref{lem:intervals}(2).
-\item \textbf{Component $Q$:} The intervals $I_1, \dots, I_s$ (and $I_{s+1}$ if $i_s < n$ or $s = 0$) partition $\{2,\dots,n\}$, so the sets $Q_{I_\ell}$ partition $Q$.
+\item \textbf{Component $P$:} Fix $i \in \{2,\dots,n-1\}$. By Cases~1 through~4, $T(B; f) \cap P_i = \emptyset$ for all $f \neq p_i^*$. If $i \notin \Gamma(K)$ and $w_i = p_i^*$, then $p_i^* \notin S$ and $T \cap P_i = \emptyset$. If $i \notin \Gamma(K)$ and $w_i < p_i^*$, then $p_i^* \in S$ falls in Case~2 with $p_i' = w_i$, so $T(B; p_i^*) \cap P_i = T \cap P_i$ by Lemma~\ref{lem:intervals}(1). If $i \in \Gamma(K)$, then $p_i^* \in S$ falls in Case~3 or~4, and $T(B; p_i^*) \cap P_i = T \cap P_i$ by Lemma~\ref{lem:intervals}(2).
+\item \textbf{Component $Q$:} The intervals partition $\{2,\dots,n\}$, so the sets $Q_{I_\ell}$ partition $Q$.
   \begin{itemize}
-  \item For $I_{s+1}$ (when $s = 0$ or $i_s < n$): $n \notin \Gamma(K)$, so $p_n^* = r_n^*$ either is not in $S$ (when $w_n = p_n^*$, giving $T \cap Q_{I_{s+1}} = \emptyset$) or falls in Case~2 with $p_n' = w_n$ (giving $T(B; p_n^*) = \{t \in T \cap Q_n : t > w_n\} = T \cap Q_{I_{s+1}}$). For every $\ell \le s$, we have $i_\ell < n$, so $Q_{\le i_\ell} \cap Q_{I_{s+1}} = \emptyset$.
+  \item For the trailing interval containing $n$ when $n \notin \Gamma(K)$ (namely $I_1$ if $s = 0$, or $I_{s+1}$ if $s \ge 1$ and $i_s < n$): $p_n^* = r_n^*$ either is not in $S$ (when $w_n = p_n^*$, giving $T \cap Q_{I_\ell} = \emptyset$) or falls in Case~2 with $p_n' = w_n$ (giving $T(B; p_n^*) = \{t \in T \cap Q_n : t > w_n\} = T \cap Q_{I_\ell}$). Every gap $i_j$ ($j \le s$) satisfies $i_j < n$, so $Q_{\le i_j} \cap Q_{I_\ell} = \emptyset$.
   \item For $I_1$ when $K$ is Type~2: $p_{i_1}^* \in S$ falls in Case~4, giving $T(B; p_{i_1}^*) \cap Q = T \cap Q_{I_1}$.
-  \item For every other $I_\ell$ ($1 \le \ell \le s$): $p_{i_\ell}^* \in S$ falls in Case~3, and by Lemma~\ref{lem:intervals}(4) we have $q_{i_\ell}^* = u_\ell \in Q_{I_\ell}$. Every element $t \in Q_{I_1 \cup \dots \cup I_{\ell-1}}$ satisfies $t < u_\ell = q_{i_\ell}^*$, so
+  \item For every other $I_\ell$ ($1 \le \ell \le s$): $p_{i_\ell}^* \in S$ falls in Case~3, and Lemma~\ref{lem:intervals}(4) gives $q_{i_\ell}^* = u_\ell \in Q_{I_\ell}$. Every element of $Q_{I_1 \cup \dots \cup I_{\ell-1}}$ is strictly smaller than $u_\ell$, so
   \[
   T(B; p_{i_\ell}^*) \cap Q = \{t \in T \cap Q_{\le i_\ell} : t > u_\ell\} = \{t \in T \cap Q_{I_\ell} : t > u_\ell\} = T \cap Q_{I_\ell}.
   \]
@@ -353,117 +372,108 @@ Note that in all four cases, the formula explicitly proves $T(B; f) \subseteq T(
   Since the sets $Q_{I_\ell}$ are pairwise disjoint and cover $Q$, the sets $T(B; f) \cap Q$ partition $T \cap Q$.
 \item \textbf{Component $A$:} Only $f = a^*$ (Case~1) and $f = p_{i_1}^*$ when $K$ is Type~2 (Case~4) can contribute elements of $A$.
   \begin{itemize}
-  \item If $K$ is Type~1 with $K \cap A = \{a\}$, there is no Case~4 element. If $a = a^*$, then $a^* \notin S$ and $T \cap A = \emptyset$. If $a < a^*$, then $a^* \in S$ with $\hat{a} = a$, so $T(B; a^*) \cap A = \{t \in T \cap A : t > a\} = T \cap A$ by Lemma~\ref{lem:intervals}(5).
-  \item If $K$ is Type~2 with $K \cap A = \{a_1, a_2\}$ ($a_1 < a_2$, $\pi(a_1) \neq \pi(a_2)$), then by Lemma~\ref{lem:intervals}(3) and~(5) there is a unique Case~4 element $p_{i_1}^* \in S$, whose $A$-contribution is precisely $T_2(a_1, a_2)$, while the $A$-contribution of $a^*$ (empty if $a_2 = a^*$, and $\{t \in T \cap A : t > \hat{a}\}$ with $\hat{a} = a_2$ if $a_2 < a^*$) is precisely $T_1(a_1, a_2)$. Because $\pi \in \cF_p$, Proposition~\ref{prop:validA} gives $T \cap A = T_A(a_1, a_2) = T_1(a_1, a_2) \sqcup T_2(a_1, a_2)$.
+  \item If $K$ is Type~1 with $K \cap A = \{a_r\}$, there is no Case~4 element. If $r = p$, then $a^* \notin S$ and $T \cap A = \emptyset$. If $r < p$, then $a^* \in S$ with $\hat{a} = a_r$, so $T(B; a^*) \cap A = \{t \in T \cap A : t > a_r\} = T \cap A$ by Lemma~\ref{lem:intervals}(5).
+  \item If $K$ is Type~2 with $K \cap A = \{a_r, a_s\}$ ($r < s$, $\pi(r) \neq \pi(s)$), then by Lemma~\ref{lem:intervals}(3) and~(5) there is a unique Case~4 element $p_{i_1}^* \in S$, whose $A$-contribution is $\{a_t : t \in T_2(r, s)\}$, while the $A$-contribution of $a^*$ (empty if $s = p$, and $\{a_t : t \in T_A(r,s),\; t > s\}$ if $s < p$) is $\{a_t : t \in T_1(r, s)\}$. Because $\pi \in \cF_p$, Proposition~\ref{prop:validA} gives $T \cap A = \{a_t : t \in T_A(r, s)\} = \{a_t : t \in T_1(r, s)\} \sqcup \{a_t : t \in T_2(r, s)\}$.
   \end{itemize}
 \end{itemize}
-Thus $T(B) = \bigsqcup_{f \in S} T(B; f)$ for every basis $B$ of $M$, so $M$ is internally perfect. By Dall's main theorem~\cite[Theorem~1.1 / Section~5]{Dall2017}, $M$ satisfies Stanley's pure $\cO$-sequence conjecture.
+Hence $M$ (after loop deletion if any) is internally perfect, and by~\cite[Theorem~5.1]{Dall2017} satisfies Stanley's pure $\cO$-sequence conjecture.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:dall}]
-For Dall's matroid $\cN_{n,D}$, take $\K = \R$ (or any field of characteristic not in $\{2,3\}$), $p = 4$, and $A = ((2,1,\mathbf{0}), (1,1,\mathbf{0}), (3,1,\mathbf{0}), (3,1,\mathbf{0}))$. By the determinant check after Lemma~\ref{lem:bases}, all coordinate sums are nonzero and $\pi = (0,1,2,2) \in \cF_4$. The multigraph $G_{n,D}$ has $m_i = 2 \ge 1$ for $2 \le i \le n-1$, $q_2 = 2 + \mathbf{1}_{(1,2)\in D}$, $q_n = 2 + \mathbf{1}_{(1,n)\in D} \ge 2$, and $q_j = \mathbf{1}_{(1,j)\in D} \ge 0$ for $3 \le j \le n-1$. Applying Theorem~\ref{thm:main} proves that $(\cN_{n,D})^*$ is internally perfect and satisfies Stanley's conjecture.
+For $\cN_{n,D}$ over $\R$ (or any field of characteristic not in $\{2,3\}$), $p = 4$, $A = ((2,1,\mathbf{0}), (1,1,\mathbf{0}), (3,1,\mathbf{0}), (3,1,\mathbf{0}))$ has pattern $0122 \in \cF_4$, and $G_{n,D}$ has $m_i = 2 \ge 1$ ($2 \le i \le n-1$), $q_2 = 2 + \mathbf{1}_{(1,2)\in D}$, $q_n = 2 + \mathbf{1}_{(1,n)\in D} \ge 2$, and $q_j = \mathbf{1}_{(1,j)\in D} \ge 0$ ($3 \le j \le n-1$). As verified after Lemma~\ref{lem:bases}, $M = (\cN_{n,D})^*$ is loopless. Theorem~\ref{thm:main} yields the conclusion.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:sharp} (Complete Sharpness)}
+\subsection{Proof of Theorem~\ref{thm:sharp} (Sharpness)}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
-(a) Sufficiency is Theorem~\ref{thm:main}. For necessity, suppose $\pi \notin \cF_p$ (so $p \ge 4$). By Proposition~\ref{prop:validA}, there exist $a_1 < a_2$ in $[p]$ with $\pi(a_1) \neq \pi(a_2)$ such that $(T_1(a_1, a_2), T_2(a_1, a_2))$ fails to partition $T_A(a_1, a_2)$. Consider the Type~2 basis
+(a) Sufficiency is Theorem~\ref{thm:main}. For necessity, suppose $\pi \notin \cF_p$ (so $p \ge 4$). By Proposition~\ref{prop:validA}, there exist $r < s$ in $[p]$ with $\pi(r) \neq \pi(s)$ such that $(T_1(r, s), T_2(r, s))$ fails to partition $T_A(r, s)$. Consider the Type~2 basis
 \[
-K := \{a_1, a_2, p_2^*, p_3^*, \dots, p_{n-1}^*\} \in \cB(\cN),
+K := \{a_r, a_s, p_2^*, p_3^*, \dots, p_{n-1}^*\} \in \cB(\cN),
 \]
-which separates vertex $1$ from $\{2,\dots,n\}$ (it has single gap $\Gamma(K) = \{n\}$, so $i_1 = n$ and $p_n^* = r_n^* \in S$ falls in Case~4). Note that $K_f$ for $f = r_n^*$ (Case~4) has $A$-contribution $T_2(a_1, a_2)$, $f = a^*$ (Case~1, present when $a_2 < p$) has $A$-contribution $T_1(a_1, a_2)$, and no other element of $S$ exists (since $p_2^*, \dots, p_{n-1}^* \in K$). Therefore the $A$-portions of $\{T(B; f) : f \in S\}$ are precisely $T_1(a_1, a_2)$ and $T_2(a_1, a_2)$, which fail to partition $T \cap A = T_A(a_1, a_2)$ (either overlapping or missing an element). Thus $B = E \setminus K$ is not internally perfect.
+which separates vertex $1$ from $\{2,\dots,n\}$ and has single gap $\Gamma(K) = \{n\}$ (so $i_1 = n$ and $p_n^* = r_n^* \in S$ falls in Case~4). Since $p_2^*, \dots, p_{n-1}^* \in K$, the only possible elements of $S$ are $r_n^*$ (Case~4) and $a^*$ (Case~1, present when $s < p$). By the four-case formulas of Theorem~\ref{thm:formula} (which hold for arbitrary $\pi$), their $A$-contributions are precisely $\{a_t : t \in T_2(r, s)\}$ and $\{a_t : t \in T_1(r, s)\}$, which fail to partition $T \cap A = \{a_t : t \in T_A(r, s)\}$. Thus $B = E \setminus K$ is not internally perfect.
 
-(b) Let $n \ge 4$, let $A$ have $p \ge 1$ with largest element $a^*$, let $G = G(q,m)$ have $q_2, q_n \ge 1$ and $m_i \ge 1$ ($2 \le i \le n-1$) with $m_u \ge 2$, and let $C$ be a nonempty parallel class of copies of a non-apex chord $(u,v)$ with $2 \le u$ and $u + 2 \le v \le n$. Write $c^* := \max C$, $q_2^* := \max Q_2$, $p_n^* := \max Q_n$, $p_k^* := \max P_k$ ($2 \le k \le n-1$), and let $p_u'$ be the second-largest copy in $P_u$ (which exists since $m_u \ge 2$). In the lexicographical order on $E(G) \sqcup C$, the class $C$ satisfies
+(b) Let $n \ge 4$, $p \ge 1$, $G = G(q,m)$ with $q_2, q_n \ge 1$, $m_i \ge 1$ ($2 \le i \le n-1$), and $m_u \ge 2$, and let $C$ be a nonempty parallel class of copies of a non-apex chord $(u,v)$ with $2 \le u$ and $u + 2 \le v \le n$. Write $c^* := \max C$, $q_2^* := \max Q_2$, $p_n^* := \max Q_n$, $p_k^* := \max P_k$ ($2 \le k \le n-1$), and let $p_u'$ be the second-largest copy in $P_u$ (which exists since $m_u \ge 2$). In the lexicographical order,
 \[
 A < Q_2 < \dots < Q_n < P_2 < \dots < P_u < C < P_{u+1} < \dots < P_{n-1}.
 \]
-Because $u + 1 < v \le n$, the edge $c^* = (u,v)$ bridges the path $\{u+1,\dots,n\}$ to vertex~$u$ and lies strictly above $P_u$ and strictly below $P_{u+1}$. Therefore the reverse-greedy algorithm on $E$ selects $p_{n-1}^*, \dots, p_{u+1}^*$, then $c^*$, skips all of $P_u$ (since $\{u, u+1, \dots, v\}$ already forms a cycle with $c^*$), selects $p_{u-1}^*, \dots, p_2^*, p_n^*$, and finally $a^*$. Thus
+Because $u + 1 < v \le n$, when reverse-greedy selects $p_{n-1}^*, \dots, p_{u+1}^*$ and then $c^* = (u,v)$, the selected path from $u+1$ to $v$ together with $c^*$ forms a path from $u+1$ to $u$; hence adding any edge of $P_u$ would create a cycle, so all of $P_u$ is skipped. Reverse-greedy then selects $p_{u-1}^*, \dots, p_2^*, p_n^*$, and $a^*$. Thus
 \[
 K_0 = \{a^*, p_n^*, p_2^*, \dots, p_{u-1}^*, c^*, p_{u+1}^*, \dots, p_{n-1}^*\}.
 \]
-Now define the Type~1 spanning tree basis
+Define the Type~1 spanning-tree basis
 \[
 K := \{a^*, q_2^*, p_n^*\} \;\cup\; \{p_k^* : 2 \le k \le n-1,\; k \notin \{u, u+1\}\} \;\cup\; \{p_u'\}.
 \]
-Removing $P_{u+1}$ disconnects $\{2,\dots,n\}$ into $L := \{2,\dots,u+1\}$ and $R := \{u+2,\dots,n\}$; $q_2^*$ attaches $1$ to $L$ and $p_n^*$ attaches $1$ to $R$, so $K$ is indeed a spanning tree plus $a^*$, hence a valid basis of $\cN$. Let $B := E \setminus K$. We identify the relevant elements of $S(B)$ and $T(B)$:
+Removing $P_{u+1}$ disconnects $\{2,\dots,n\}$ into $L := \{2,\dots,u+1\}$ and $R := \{u+2,\dots,n\}$; $q_2^*$ attaches $1$ to $L$ and $p_n^*$ attaches $1$ to $R$, so $K$ is a valid basis of $\cN$. Let $B := E \setminus K$ and $U := E \setminus T(B)$. Both $c^*$ and $p_{u+1}^*$ bridge $L$ and $R$, so their fundamental cycles in $K$ contain $q_2^* < c^* < p_{u+1}^*$, and every other element of $K_0$ lies in $K$; hence $S(B) = \{c^*, p_{u+1}^*\}$ (with $c^* \neq p_{u+1}^*$). Computing $T(B) = \EP_{\cN}(K) \setminus K_0$ directly:
 \begin{itemize}
-\item Both $c^* = (u,v)$ and $p_{u+1}^* = (u+1, u+2)$ bridge $L$ and $R$ (since $u \in L$ and $v, u+2 \in R$), so their fundamental cycles in $K$ contain $q_2^*$. Since $q_2^* < c^* < p_{u+1}^*$ and $c^*, p_{u+1}^* \in K_0 \setminus K$, both $c^*$ and $p_{u+1}^*$ belong to $S(B)$ (and $c^* \neq p_{u+1}^*$).
-\item In fact, $S(B) = \{c^*, p_{u+1}^*\}$, because every other element of $K_0$ lies in $K$.
-\item We compute $T(B) = \EP_{\cN}(K) \setminus K_0$ completely:
-  \begin{itemize}
-  \item $A \setminus \{a^*\}$: active (cycle contains $a^*$);
-  \item $Q_j$ ($2 \le j \le u+1$, $j \neq 2$): $q_2^* < Q_j$, so $Q_j \subseteq T$; $Q_2 \setminus \{q_2^*\}$: active (parallel to $q_2^*$);
-  \item $Q_j$ ($u+2 \le j \le n$, excluding $p_n^*$): cycle uses $p_n^*$ and $p_k^*$ ($k \ge j$), all $> Q_j$, so active;
-  \item $P_k \setminus \{p_k^*\}$ ($k \notin \{u, u+1\}$): active (parallel to $p_k^*$);
-  \item $P_u$: every copy $< p_u'$ is active, while $p_u^* > p_u'$ lies in $T$;
-  \item $C \setminus \{c^*\}$: bridges $L$ and $R$, cycle contains $q_2^* < C$, so $C \setminus \{c^*\} \subseteq T$;
-  \item $P_{u+1} \setminus \{p_{u+1}^*\}$: bridges $L$ and $R$, cycle contains $q_2^* < P_{u+1}$, so $P_{u+1} \setminus \{p_{u+1}^*\} \subseteq T$.
-  \end{itemize}
-  Thus $U := E \setminus T$ satisfies $U \cap P_u = \{t \in P_u : t \le p_u'\}$, $U \cap C = \{c^*\}$, and $U \cap P_{u+1} = \{p_{u+1}^*\}$.
+\item $A \setminus \{a^*\}$ and $Q_2 \setminus \{q_2^*\}$ and $P_k \setminus \{p_k^*\}$ ($k \notin \{u, u+1\}$) are active (their circuits use $a^*$, $q_2^*$, $p_k^*$ respectively);
+\item $Q_j$ ($u+2 \le j \le n$, excluding $p_n^*$) are active (for $x \in Q_j$, its cycle uses $p_n^*$ and, if $j < n$, the edges $p_j^*, \dots, p_{n-1}^*$, all $> x$);
+\item in $P_u$, copies $< p_u'$ are active and $p_u^* > p_u'$ lies in $T(B)$;
+\item $X := \bigsqcup_{j=3}^{u+1} Q_j$, $Y := C \setminus \{c^*\}$, and $Z := P_{u+1} \setminus \{p_{u+1}^*\}$ all bridge $L$ and $R$ with $q_2^*$ strictly smaller in their cycles, so $X \sqcup Y \sqcup Z \subseteq T(B)$.
 \end{itemize}
-Now compute $K_{c^*} = \maxB_{\cN}(U \setminus \{c^*\})$ and $K_{p_{u+1}^*} = \maxB_{\cN}(U \setminus \{p_{u+1}^*\})$ by reverse-greedy:
+Thus $T(B) = X \sqcup Y \sqcup Z \sqcup \{p_u^*\}$, while $U \cap P_u = \{t \in P_u : t \le p_u'\}$, $U \cap C = \{c^*\}$, $U \cap P_{u+1} = \{p_{u+1}^*\}$, and $U \cap X = \emptyset$. Now compute $K_{c^*}$ and $K_{p_{u+1}^*}$ by reverse-greedy:
 \begin{enumerate}
-\item In $U \setminus \{c^*\}$, reverse-greedy picks $p_{n-1}^*, \dots, p_{u+1}^*$, skips $C$ (empty in $U \setminus \{c^*\}$), picks $p_u'$ (the largest element of $U \cap P_u$), then $p_{u-1}^*, \dots, p_2^*, p_n^*, a^*$. In $K_{c^*}$, $C_{\cN}(K_{c^*}; p_u^*) = \{p_u', p_u^*\}$ with $p_u' < p_u^*$, so $p_u^* \in T(B; c^*)$.
-\item In $U \setminus \{p_{u+1}^*\}$, reverse-greedy picks $p_{n-1}^*, \dots, p_{u+2}^*$, skips $P_{u+1}$ (empty in $U \setminus \{p_{u+1}^*\}$), picks $c^*$ (the unique element of $U \cap C$, which bridges $L$ and $R$), picks $p_u'$ (which connects $u$ to $u+1$ inside $L$ without forming a cycle because $P_{u+1}$ is absent), then $p_{u-1}^*, \dots, p_2^*, p_n^*, a^*$. In $K_{p_{u+1}^*}$, $C_{\cN}(K_{p_{u+1}^*}; p_u^*) = \{p_u', p_u^*\}$ with $p_u' < p_u^*$, so $p_u^* \in T(B; p_{u+1}^*)$.
+\item In $U \setminus \{c^*\}$, reverse-greedy picks $p_{n-1}^*, \dots, p_{u+1}^*$, skips $C$, picks $p_u'$, and then picks $p_{u-1}^*, \dots, p_2^*, p_n^*, a^*$. In $K_{c^*}$, we obtain $T(B; c^*) = Y \sqcup \{p_u^*\}$ (each $x \in Q_j$ in $X$ has cycle using $p_n^*$ and the path edges in $K_{c^*}$ from $j$ to $n$, all in $P \cup \{p_n^*\}$ and hence $> x$, so $X$ is active).
+\item In $U \setminus \{p_{u+1}^*\}$, reverse-greedy picks $p_{n-1}^*, \dots, p_{u+2}^*$, skips $P_{u+1}$, picks $c^*$ (bridging $L$ and $R$), picks $p_u'$ (connecting $u$ to $u+1$ inside $L$), and then picks $p_{u-1}^*, \dots, p_2^*, p_n^*, a^*$. In $K_{p_{u+1}^*}$, we obtain $T(B; p_{u+1}^*) = Z \sqcup \{p_u^*\}$ (each $x \in Q_j$ in $X$ has cycle using $p_n^*$, $c^*$, and path edges in $K_{p_{u+1}^*}$ connecting $j$ to $u$ inside $L$ and $v$ to $n$ inside $R$, all in $P \cup \{c^*, p_n^*\}$ and hence $> x$, so $X$ is active).
 \end{enumerate}
-Therefore $p_u^* \in T(B; c^*) \cap T(B; p_{u+1}^*)$ with $c^* \neq p_{u+1}^*$ in $S(B)$, so $B$ is abundant and $M$ is not internally perfect.
+Hence $p_u^* \in T(B; c^*) \cap T(B; p_{u+1}^*)$ with $c^* \neq p_{u+1}^*$ in $S(B)$, so $B$ is \emph{not} internally perfect. (More precisely, $T(B) \setminus (T(B; c^*) \cup T(B; p_{u+1}^*)) = X$, so $B$ is abundant when $X = \emptyset$ and deficient when $X \neq \emptyset$.)
 \end{proof}
 
 \section{Exact Top \texorpdfstring{$h$}{h}-Vector Entry (Proof of Corollary~\ref{cor:htop})}
 
 \begin{proof}[Proof of Corollary~\ref{cor:htop}]
-By the duality dictionary, $h_{\rk(M)}(M)$ equals the number of bases $K \in \cB(\cN)$ such that $\EP_{\cN}(K) = E \setminus K$ (every non-basis element is externally passive). Let $K \in \cB(\cN)$ have this property, and let $G_{\mathrm{gap}} := \Gamma(K) \cap \{2,\dots,n-1\}$ be its set of path gaps.
+By the duality dictionary, $h_{\rk(M)}(M)$ counts bases $K \in \cB(\cN)$ such that $\EP_{\cN}(K) = E \setminus K$ (externally-active-free bases). Let $K \in \cB(\cN)$ be such a basis, and let $G_{\mathrm{gap}} := \Gamma(K) \cap \{2,\dots,n-1\}$ be its set of path gaps, inducing intervals $I_1, \dots, I_k$ of $\{2,\dots,n\}$.
 
-\emph{Constraint on $K \cap A$:} Because $A$ has pattern $(0,1,2^{p-2})$ ($p \ge 3$), Lemma~\ref{lem:intervals}(5) gives:
+\emph{Path edges.} For every $i \in \{2,\dots,n-1\} \setminus G_{\mathrm{gap}}$, Lemma~\ref{lem:intervals}(1) forces $K \cap P_i = \{\min P_i\}$ (otherwise $\min P_i$ is externally active). Since $m_i \ge 2$, $\min P_i < p_i^*$, so all other copies in $P_i$ are externally passive. For every $i \in G_{\mathrm{gap}}$, $K \cap P_i = \emptyset$, and all copies in $P_i$ are externally passive by Lemma~\ref{lem:intervals}(2).
+
+\emph{Apex edges and admissible path-gap sets.} By Lemma~\ref{lem:intervals}(3) and~(4):
 \begin{itemize}
-\item For Type~1 ($K \cap A = \{a_r\}$), every $t < r$ is externally active, so we must have $r = 1$: exactly $1$ choice, $\{a_1\}$.
-\item For Type~2 ($K \cap A = \{a_r, a_s\}$, $r < s$, $\pi(a_r) \neq \pi(a_s)$), we must have $r = 1$ (otherwise $a_1$ is externally active). For $s = 2$, every $t \ge 3$ satisfies $t > a_1$ and $\pi(t) \neq \pi(a_2)$, hence lies in $\EP_{\cN}(K)$. For $s = 3$, element $a_2$ satisfies $a_2 > a_1$ and $\pi(a_2) \neq \pi(a_3)$, hence lies in $\EP_{\cN}(K)$, and every $t \ge 4$ satisfies $\pi(t) = \pi(a_3)$ and $t > a_3$, hence lies in $\EP_{\cN}(K)$. For $s \ge 4$, element $a_3$ satisfies $a_3 < a_s$ and $\pi(a_3) = \pi(a_s)$, hence is externally active. Thus there are exactly $2$ choices: $\{a_1, a_2\}$ and $\{a_1, a_3\}$.
-\end{itemize}
-In total, for every valid choice of $K \cap E(G)$ (for Type~1 and Type~2 separately), we obtain $1 + 2 = 3$ choices for $K \cap A$.
-
-\emph{Constraint on $K \cap P$:} For every $i \in \{2,\dots,n-1\} \setminus G_{\mathrm{gap}}$, Lemma~\ref{lem:intervals}(1) implies that $K \cap P_i = \{w_i\}$ must equal the unique minimum element $\min P_i$ (otherwise $\min P_i$ is externally active). Since $m_i \ge 2$, we have $\min P_i < p_i^*$, so all remaining copies in $P_i$ are externally passive. For every $i \in G_{\mathrm{gap}}$, $K \cap P_i = \emptyset$, and Lemma~\ref{lem:intervals}(2) guarantees all of $P_i$ is externally passive.
-
-\emph{Constraint on $K \cap Q$ and $G_{\mathrm{gap}}$:} Let $I_1, \dots, I_k$ be the intervals of $\{2,\dots,n\}$ separated by $G_{\mathrm{gap}}$. By Lemma~\ref{lem:intervals}(3) and~(4):
-\begin{itemize}
-\item For every interval $I_\ell$ requiring an apex edge (all $I_\ell$ in Type~1, and all $I_\ell$ with $\ell \ge 2$ in Type~2), $Q_{I_\ell}$ must be nonempty (i.e., $I_\ell$ must contain at least one $d_t$), and $K \cap Q_{I_\ell} = \{u_\ell\}$ must equal $\min Q_{I_\ell}$ (otherwise $\min Q_{I_\ell}$ is externally active). Because $q_2 \ge 1$, the first interval $I_1$ always contains $d_0 = 2$. Because $q_n \ge 2$, even if $I_k = \{n\}$ (or if $n$ is the smallest $d_t$ in $I_k$), we have $\min Q_{I_k} < p_n^* = \max Q_n$, so all elements of $Q_{I_\ell} \setminus \{u_\ell\}$ are externally passive.
+\item For every interval $I_\ell$ requiring an apex edge (all $I_\ell$ in Type~1, and all $I_\ell$ with $\ell \ge 2$ in Type~2), $Q_{I_\ell}$ must be nonempty (i.e., $I_\ell$ contains at least one $d_t$), and $K \cap Q_{I_\ell}$ must equal $\{\min Q_{I_\ell}\}$ (otherwise $\min Q_{I_\ell}$ is externally active). Since $q_2 \ge 1$, $I_1$ always contains $d_0 = 2$. Since $q_n \ge 2$, the last interval $I_k$ always satisfies $\min Q_{I_k} < p_n^* = \max Q_n$, so every element of $Q_{I_\ell} \setminus \{\min Q_{I_\ell}\}$ is externally passive.
 \item In Type~2, $K \cap Q_{I_1} = \emptyset$, and all elements of $Q_{I_1}$ are externally passive by Lemma~\ref{lem:intervals}(3).
 \end{itemize}
-Therefore, in both Type~1 and Type~2, a subset $G_{\mathrm{gap}} \subseteq \{2,\dots,n-1\}$ arises from an externally-active-free basis if and only if every interval $I_\ell$ ($\ell \ge 2$) contains at least one element of $\{d_0, d_1, \dots, d_{r+1}\}$, and for each such $G_{\mathrm{gap}}$ the edge set $K \cap E(G)$ is uniquely determined.
+Thus a path-gap set $G_{\mathrm{gap}} \subseteq \{2,\dots,n-1\}$ arises from an externally-active-free basis iff every interval $I_\ell$ ($\ell \ge 2$) contains at least one element of $\{d_0, d_1, \dots, d_{r+1}\}$, and for each such $G_{\mathrm{gap}}$ there is a unique valid Type~1 graphic edge set $F_1(G_{\mathrm{gap}})$ (of size $n-1$) and a unique valid Type~2 graphic edge set $F_2(G_{\mathrm{gap}})$ (of size $n-2$).
 
-Equivalently, for each $t \in \{0, 1, \dots, r\}$, the set $G_{\mathrm{gap}} \cap [d_t, d_{t+1} - 1]$ has cardinality at most~$1$: if it contained two elements $g < g'$, the interval $[g+1, g'] \subseteq [d_t + 1, d_{t+1} - 1]$ would contain no $d_j$; conversely, if $|G_{\mathrm{gap}} \cap [d_t, d_{t+1} - 1]| \le 1$ for every $t$, then every interval $I_\ell$ ($\ell \ge 2$) begins at $g + 1$ for some $g \in [d_t, d_{t+1} - 1]$ and cannot end before $d_{t+1}$, so it contains $d_{t+1}$. Choosing either $\emptyset$ or a single element from $[d_t, d_{t+1} - 1]$ gives $1 + (d_{t+1} - d_t) = d_{t+1} - d_t + 1$ independent choices for each $t$. Multiplying by the $3$ choices for $K \cap A$ yields
+\emph{Block $A$ completions.} Because $\pi = 012^{p-2}$ ($p \ge 3$), Lemma~\ref{lem:intervals}(5) gives:
+\begin{itemize}
+\item For the Type~1 graphic set $F_1(G_{\mathrm{gap}})$, a choice $K \cap A = \{a_r\}$ makes all of $A \setminus \{a_r\}$ externally passive iff $r = 1$: exactly $1$ completion, $\{a_1\}$.
+\item For the Type~2 graphic set $F_2(G_{\mathrm{gap}})$, a choice $K \cap A = \{a_r, a_s\}$ ($r < s$, $\pi(r) \neq \pi(s)$) makes all of $A \setminus \{a_r, a_s\}$ externally passive iff $r = 1$ (otherwise $a_1$ is active) and $s \in \{2, 3\}$ (for $s = 2$, every $t \ge 3$ satisfies $t > 1$ and $\pi(t) \neq \pi(2)$; for $s = 3$, $t = 2$ satisfies $2 > 1$ and $\pi(2) \neq \pi(3)$, while every $t \ge 4$ satisfies $\pi(t) = \pi(3)$ and $t > 3$; for $s \ge 4$, $t = 3$ satisfies $3 < s$ and $\pi(3) = \pi(s)$, so $a_3$ is active): exactly $2$ completions, $\{a_1, a_2\}$ and $\{a_1, a_3\}$.
+\end{itemize}
+Hence each admissible path-gap set $G_{\mathrm{gap}}$ yields exactly $1 + 2 = 3$ externally-active-free bases (a bijection between externally-active-free bases and $\{\text{admissible path-gap sets}\} \times \{1, 2, 3\}$).
+
+Finally, $G_{\mathrm{gap}} \subseteq \{2,\dots,n-1\}$ is admissible iff $|G_{\mathrm{gap}} \cap [d_t, d_{t+1} - 1]| \le 1$ for every $t \in \{0, 1, \dots, r\}$: two elements $g < g'$ in $[d_t, d_{t+1} - 1]$ would create an interval $[g+1, g'] \subseteq [d_t+1, d_{t+1}-1]$ containing no $d_j$; conversely, if $|G_{\mathrm{gap}} \cap [d_t, d_{t+1} - 1]| \le 1$ for every $t$, every interval $I_\ell$ ($\ell \ge 2$) starts at $g + 1$ for some $g \in [d_t, d_{t+1} - 1]$ and cannot end before $d_{t+1}$, so it contains $d_{t+1}$. Choosing either $\emptyset$ or a singleton from $[d_t, d_{t+1} - 1]$ gives $d_{t+1} - d_t + 1$ independent choices per segment, so
 \[
 h_{\rk(M)}(M) = 3 \prod_{t=0}^{r} (d_{t+1} - d_t + 1).
 \]
-For $D = \emptyset$ we have $r = 0$ and $(d_0, d_1) = (2, n)$, giving $3(n-1) \ge 6$. For arbitrary $D$, each factor satisfies $d_{t+1} - d_t + 1 \ge 2$ and $\prod_{t=0}^r (d_{t+1} - d_t + 1) \ge 1 + \sum_{t=0}^r (d_{t+1} - d_t) = n - 1$, so $h_{\rk(M)}(\cN_{n,D}^*) \ge 3(n-1) \ge 6$.
+For $D = \emptyset$, $r = 0$ and $(d_0, d_1) = (2, n)$, giving $3(n-1) \ge 6$. For arbitrary $D$, $\prod_{t=0}^r (1 + (d_{t+1} - d_t)) \ge 1 + \sum_{t=0}^r (d_{t+1} - d_t) = n - 1$, giving $h_{\rk(M)}(\cN_{n,D}^*) \ge 3(n-1) \ge 6$.
 \end{proof}
 
-\section{Verification Architecture and Honest Scope Separation}\label{sec:verification}
+\section{Verification Architecture and Scope Separation}\label{sec:verification}
 \sloppy
 
-To prevent any conflation between analytical proofs, machine-checked formal proofs, and finite exact checks, we separate our verification into three distinct layers:
+We separate our verification into three distinct layers:
 
 \begin{enumerate}
-\item \textbf{Analytical proofs (Sections~2 to~5):} All statements of Theorems~\ref{thm:main} to~\ref{thm:sharp} and Corollaries~\ref{cor:dall} and~\ref{cor:htop} are proved analytically in full generality above.
-\item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/DallInternallyPerfect.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, and $55$ declarations audited via \texttt{lean/AuditAxioms.lean} (every declaration uses only a subset of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $7$ using no axioms) and re-checked by \texttt{leanchecker --fresh}. Specifically, Lean formally verifies:
+\item \textbf{Analytical proofs (Sections~2 to~5):} All statements of Theorems~\ref{thm:main} to~\ref{thm:sharp} and Corollaries~\ref{cor:dall} and~\ref{cor:htop} are proved analytically above.
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/DallInternallyPerfect.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, and $55$ declarations audited via \texttt{lean/AuditAxioms.lean} (every declaration depends only on a subset of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $7$ using no axioms) and re-checked by \texttt{leanchecker --fresh}. Specifically, Lean formally proves:
   \begin{itemize}
   \item the $2\times 2$ determinant identities, the component-sum vanishing lemma \texttt{sumOver\_avoiding\_12}, and Dall's $N'$ coordinate sums and pairwise determinant characterization (\texttt{dall\_Nprime\_sums\_nonzero}, \texttt{dall\_Nprime\_det\_iff});
-  \item the complete all-$p$ IFF classification \texttt{validA\_iff\_all\_type2\_partition} ($\pi \in \cF_p \iff$ Type~2 partition holds for all $a_1 < a_2$ with $\pi(a_1) \neq \pi(a_2)$), and \texttt{dall\_pattern\_valid};
-  \item the strict linear order on \texttt{Elem}, the exact characterizations of $S(B)$ and $T(B) \cap A$ on \texttt{ValidBasis}, the avoidance lemmas \texttt{Kf\_case1\_avoids} through \texttt{Kf\_case4\_avoids}, and the exact externally passive set equalities \texttt{Kf\_case1\_EP\_eq}, \texttt{Kf\_case2a\_EP\_eq}, \texttt{Kf\_case2b\_EP\_eq}, \texttt{Kf\_case3\_EP\_eq\_p}, and \texttt{Kf\_case3\_EP\_eq\_q};
-  \item the complete all-$n$, all-$p$, all-multiplicity disjointness and covering theorems \texttt{Tf4\_pairwise\_disjoint}, \texttt{Tf4\_covers\_T}, \texttt{main\_theorem\_internally\_perfect}, and the specialization \texttt{dall\_conjecture\_6\_2\_proved};
-  \item the lexicographical ordering relations \texttt{chord\_obstruction\_ordering} driving Theorem~\ref{thm:sharp}(b), and the algebraic gap-product lemmas \texttt{dall\_empty\_D\_top\_h}, \texttt{gapProd\_step\_ge\_two}, and \texttt{dall\_top\_h\_examples}.
+  \item the all-$p$ IFF classification \texttt{validA\_iff\_all\_type2\_partition} and \texttt{dall\_pattern\_valid};
+  \item the strict linear order on \texttt{Elem}, the characterizations of $S(B)$ and $T(B) \cap A$ on \texttt{ValidBasis}, the avoidance lemmas \texttt{Kf\_case1\_avoids} through \texttt{Kf\_case4\_avoids}, and the externally passive set equalities \texttt{Kf\_case1\_EP\_eq}, \texttt{Kf\_case2a\_EP\_eq}, \texttt{Kf\_case2b\_EP\_eq}, \texttt{Kf\_case3\_EP\_eq\_p}, and \texttt{Kf\_case3\_EP\_eq\_q};
+  \item the all-$n$, all-$p$, all-multiplicity disjointness and covering theorems \texttt{Tf4\_pairwise\_disjoint}, \texttt{Tf4\_covers\_T}, \texttt{main\_theorem\_internally\_perfect}, and the specialization \texttt{dall\_conjecture\_6\_2\_proved} for the combinatorial model \texttt{ValidBasis} and predicate \texttt{inTf4};
+  \item the lexicographical ordering relations \texttt{chord\_obstruction\_ordering} used in Theorem~\ref{thm:sharp}(b), and the gap-product lemmas \texttt{dall\_empty\_D\_top\_h}, \texttt{gapProd\_step\_ge\_two}, and \texttt{dall\_top\_h\_examples}.
   \end{itemize}
-  \emph{Not formalized in Lean (proved analytically above and checked finitely in Python):} the full field-level spanning-tree/2-forest rank equivalence (Lemma~\ref{lem:bases}), the reverse-greedy lex-maximality proof for $K_f$ among all bases in $U \setminus \{f\}$, the Case~4 equality $\EP_{\cN}(K_{p_{i_1}^*}) \setminus K_0 = T_4(B; p_{i_1}^*)$, the full cycle computation for the non-apex chord witness $K$ in Theorem~\ref{thm:sharp}(b), and the bijection between externally-active-free bases and valid gap sets in Corollary~\ref{cor:htop}.
+  \emph{Not formalized in Lean (proved analytically above and checked finitely in Python):} the full field-level spanning-tree and $2$-forest rank equivalence (Lemma~\ref{lem:bases}), the reverse-greedy lex-maximality proof for $K_f$ among all bases in $U \setminus \{f\}$, the Case~4 equality $\EP_{\cN}(K_{p_{i_1}^*}) \setminus K_0 = \{t : \texttt{inTf4}(\text{spec}, K, p_{i_1}^*, t)\}$, the full cycle computation for the non-apex chord witness $K$ in Theorem~\ref{thm:sharp}(b), and the $3$-to-$1$ correspondence between externally-active-free bases and admissible path-gap sets in Corollary~\ref{cor:htop}.
 \item \textbf{Exact finite Python, 50-digit \texttt{mpmath}, and \texttt{pytest} checks:}
   \begin{itemize}
-  \item \texttt{scripts/verify\_zero\_float.py} (AST zero-float audit \texttt{(0, 0, 0)} via \texttt{scripts/check\_ast.py}) verifies: exact $\Q$-rank Gaussian elimination matching Lemma~\ref{lem:bases} on $5$ instances ($n=3$, $D \in \{\emptyset, \{2\}, \{3\}\}$; $n=4$, $D \in \{\emptyset, \{3\}\}$); internal perfection and $h_{\rk(M)}$ on all $16$ tested Dall instances ($n=3,4,5$ for all interior chord sets $D \subseteq \{3,\dots,n-1\}$, $n=6$ for $D \in \{\emptyset, \{3\}, \{4\}, \{5\}, \{3,4,5\}\}$, plus $4$ instances with $(1,2)$ or $(1,n)$ duplicated); the $4$-case $T(B;f)$ formula with $0$ mismatches across $17$ parameter families; the complete parallel-class pattern IFF across all $75$ set partitions for $p = 1,\dots,5$ on $C_4^2$; and non-apex chord abundance on all $10$ chords $(u,v)$ for $n = 4,5,6$.
-  \item \texttt{scripts/hp\_check.py} cross-checks $h$-vector sums, top entries, $h$-polynomial evaluations, and ratios $h_{\rk(M)} / |\cB(M)|$ at $50$-digit precision in \texttt{mpmath} across all $16$ Dall instances.
-  \item \texttt{tests/test\_matroids.py} executes $9$ regression tests under \texttt{pytest -W error} (including the sharpness test $C_4 + (2,4)$ with $m_2 = m_3 = 1$, $p = 1$).
+  \item \texttt{scripts/verify\_zero\_float.py} (AST zero-float audit \texttt{(0, 0, 0)} via \texttt{scripts/check\_ast.py}) verifies: exact $\Q$-rank Gaussian elimination matching Lemma~\ref{lem:bases} on $5$ instances ($n=3$, $D \in \{\emptyset, \{2\}, \{3\}\}$; $n=4$, $D \in \{\emptyset, \{3\}\}$); internal perfection and $h_{\rk(M)}$ on $16$ Dall instances (the $12$ rows of Table~\ref{tab:dall}, plus $4$ endpoint-duplication instances: $n=3, D=\{(1,2),(1,3)\}$ with $109$ bases; $n=4, D=\{(1,2),(1,4)\}$ with $320$ bases; $n=4, D=\{(1,2),(1,3),(1,4)\}$ with $445$ bases; and $n=5, D=\{(1,2),(1,3),(1,4),(1,5)\}$ with $1789$ bases); the $4$-case $T(B;f)$ formula with $0$ mismatches across $17$ parameter families; the pattern IFF across all $75$ set partitions for $p = 1,\dots,5$ on $C_4^2$; and non-apex chord abundance on all $10$ chords $(u,v)$ for $n = 4,5,6$ (where $X = \emptyset$).
+  \item \texttt{scripts/hp\_check.py} cross-checks the $h$-vector sum identity $\sum_d h_d(M) = |\cB(M)|$, polynomial evaluations $H_M(2)$ and $H_M(1/2)$, and $50$-digit ratio identities $(h_{\rk(M)}/|\cB(M)|)\cdot |\cB(M)| = h_{\rk(M)}$ in \texttt{mpmath} across all $16$ Dall instances.
+  \item \texttt{tests/test\_matroids.py} executes $10$ regression tests under \texttt{pytest -W error} (including the sharpness test $C_4 + (2,4)$ with $m_2 = m_3 = 1$, $p = 1$, and the deficient chord witness $n=4, p=1, q=(1,1,1), m=(2,1)$, chord $(2,4)$).
   \end{itemize}
 \end{enumerate}
 
 \begin{table}[ht]
 \centering
-\caption{Exact finite checks of Dall's matroids $(\cN_{n,D})^*$ from \texttt{scripts/verify\_zero\_float.py}.}
+\caption{Exact finite checks of Dall's matroids $(\cN_{n,D})^*$ from \texttt{scripts/verify\_zero\_float.py}. Here $D$ lists the second endpoints of the added chords $(1,i)$; the $4$ additional endpoint-duplication instances are given in Section~\ref{sec:verification}.}
 \label{tab:dall}
 \begin{tabular}{ccccccc}
 \toprule
@@ -484,14 +494,25 @@ $6$ & $\{3,4,5\}$ & $19$ & $4352$ & $48$ & $48$ & $0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+\fussy
 
 \appendix
 
 \section{Summary of Lean 4.36.0 Audited Declarations}\label{app:lean}
 
-Table~\ref{tab:lean} summarizes the $55$ audited declarations in \texttt{lean/DallInternallyPerfect.lean} verified by \texttt{lean/AuditAxioms.lean} and \texttt{leanchecker --fresh}. All $55$ declarations depend only on subsets of the standard Lean~4 axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $0$ \texttt{sorry}, $0$ custom axioms, and $0$ compiler warnings under \texttt{-DwarningAsError=true}.
+Table~\ref{tab:lean} summarizes the $55$ audited declarations in \texttt{lean/DallInternallyPerfect.lean} verified by \texttt{lean/AuditAxioms.lean} and \texttt{leanchecker --fresh}. All $55$ declarations depend only on subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with $0$ \texttt{sorry}, $0$ custom axioms, and $0$ compiler warnings under \texttt{-DwarningAsError=true}.
 
-\fussy
+The central modeled statement in Lean is:
+\begin{quote}\small\ttfamily\noindent
+theorem main\_theorem\_internally\_perfect (spec : ApexPathSpec)\\
+\hspace*{1.5em}(hv : ValidA spec.p spec.pi spec.hp) (K : ValidBasis spec) :\\
+\hspace*{1.5em}($\forall$ f t, inTf4 spec K f t $\to$ inT spec K t) $\land$\\
+\hspace*{1.5em}($\forall$ f g, inS spec K f $\to$ inS spec K g $\to$ f $\ne$ g $\to$\\
+\hspace*{2.5em}$\forall$ t, $\neg$ (inTf4 spec K f t $\land$ inTf4 spec K g t)) $\land$\\
+\hspace*{1.5em}($\forall$ t, inT spec K t $\to$ $\exists$ f, inS spec K f $\land$ inTf4 spec K f t)
+\end{quote}
+and \texttt{dall\_conjecture\_6\_2\_proved} specializes this statement to \texttt{dallSpec n hn q hqn} ($p = 4$, \texttt{pi = dallPi}, $m_i = 2$, $q_n \ge 2$).
+
 \begin{table}[ht]
 \centering
 \small
@@ -509,15 +530,22 @@ Section & Count & Key declarations (all names in \texttt{DallInternallyPerfect.*
 4. Chord order & $1$ & \texttt{chord\_obstruction\_ordering} \\
 5. Top $h$-entry & $4$ & \texttt{dall\_empty\_D\_top\_h}, \texttt{gapProd\_ge\_span}, \texttt{gapProd\_step\_ge\_two}, \texttt{dall\_top\_h\_examples} \\
 \midrule
-Total & $55$ & Audited in \texttt{lean/AuditAxioms.lean} ($48$ standard axioms, $7$ zero-axiom) \\
+Total & $55$ & Audited in \texttt{lean/AuditAxioms.lean} ($48$ declarations using standard axioms, $7$ zero-axiom) \\
 \bottomrule
 \end{tabular}
 \end{table}
+\fussy
 
 \begin{thebibliography}{9}
 
 \bibitem{Dall2017}
 A.~Dall, \emph{Internally perfect matroids}, Electron.\ J.\ Combin.\ \textbf{24}(2) (2017), \#P2.35, \texttt{arXiv:1510.04532v2}.
+
+\bibitem{LasVergnas2001}
+M.~Las Vergnas, \emph{Active orders for matroid bases}, European J.\ Combin.\ \textbf{22} (2001), 709--721.
+
+\bibitem{Stanley1977}
+R.~P.~Stanley, \emph{Cohen--Macaulay complexes}, in \emph{Higher Combinatorics}, NATO Adv.\ Study Inst.\ Ser.\ C \textbf{31}, Reidel, Dordrecht, 1977, pp.~51--62.
 
 \end{thebibliography}
 

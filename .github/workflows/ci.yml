@@ -24,11 +24,11 @@ jobs:
         run: |
           cd lean
           lake build DallInternallyPerfect
-          lake build AuditAxioms > ../results/audit_axioms.txt 2>&1
+          lake build AuditAxioms > /tmp/audit_axioms.txt 2>&1
           lake env leanchecker --fresh DallInternallyPerfect
           python3 - << 'PY'
           import re
-          txt = open("../results/audit_axioms.txt").read()
+          txt = open("/tmp/audit_axioms.txt").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", txt)
           zero = re.findall(r"'([^']+)' does not depend on any axioms", txt)
